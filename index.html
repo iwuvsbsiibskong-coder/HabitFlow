@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#FFD60A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="HabitFlow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>HabitFlow ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#ffffff;--bg2:#f5f5f7;--bg3:#e8e8ed;--card:#ffffff;
+  --text:#1a1a2e;--text2:#6b7280;--text3:#9ca3af;
+  --accent:#FFD60A;--accent2:#1a1a2e;
+  --red:#ef4444;--green:#10b981;--blue:#3b82f6;--orange:#f97316;--purple:#8b5cf6;--pink:#ec4899;
+  --radius:16px;--radius-lg:24px;--radius-xl:32px;
+  --shadow:0 2px 16px rgba(0,0,0,0.07);--shadow-lg:0 8px 32px rgba(0,0,0,0.12);
+  --font:'Poppins',sans-serif;--tr:0.22s cubic-bezier(0.4,0,0.2,1);
+  --nav-h:68px;--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;padding-top:var(--safe-top);user-select:none;-webkit-user-select:none;transition:background var(--tr),color var(--tr)}
+body.dark{--bg:#0f0f1a;--bg2:#1a1a2e;--bg3:#252540;--card:#1a1a2e;--text:#f0f0ff;--text2:#a0a0c0;--text3:#606080}
+body.theme-purple{--accent:#a855f7;--accent2:#4c1d95}
+body.theme-green{--accent:#10b981;--accent2:#064e3b}
+body.theme-blue{--accent:#3b82f6;--accent2:#1e3a8a}
+body.theme-rose{--accent:#f43f5e;--accent2:#881337}
+body.theme-orange{--accent:#f97316;--accent2:#7c2d12}
+body.theme-teal{--accent:#14b8a6;--accent2:#134e4a}
+body.font-inter{--font:'Inter',sans-serif}
+body.bg-warm{--bg:#fff8f0;--bg2:#fef3e2;--bg3:#fde8c8;--card:#fff8f0}
+body.bg-cool{--bg:#f0f7ff;--bg2:#e8f4fd;--bg3:#d0e8f7;--card:#f0f7ff}
+body.bg-mint{--bg:#f0fff4;--bg2:#e6ffed;--bg3:#c3f0ca;--card:#f0fff4}
+.screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:1;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(var(--nav-h)+16px);animation:fadeIn .3s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+#splash{position:fixed;inset:0;background:var(--accent2);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .5s ease,transform .5s ease}
+#splash.out{opacity:0;transform:scale(1.05);pointer-events:none}
+.splash-logo{width:80px;height:80px;border-radius:24px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 0 40px rgba(255,214,10,.4);animation:pulse 2s ease infinite}
+.splash-title{font-size:32px;font-weight:900;color:#fff;letter-spacing:-1px}
+.splash-sub{font-size:14px;color:rgba(255,255,255,.6)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 8px;position:sticky;top:0;background:var(--bg);z-index:10;backdrop-filter:blur(12px)}
+.pill-tabs{background:var(--bg2);border-radius:50px;padding:4px;display:flex;gap:2px}
+.pill-tab{padding:8px 20px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:var(--tr);color:var(--text2);border:none;background:transparent;font-family:var(--font)}
+.pill-tab.active{background:var(--accent2);color:#fff}
+.card{background:var(--card);border-radius:var(--radius-lg);padding:16px;margin:8px 16px;box-shadow:var(--shadow);border:1px solid var(--bg3)}
+.routine-card{background:var(--card);border-radius:var(--radius-lg);padding:16px 16px 14px;margin:0 16px 12px;box-shadow:var(--shadow);border:1px solid var(--bg3);transition:transform var(--tr)}
+.routine-card:active{transform:scale(0.97)}
+.rc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+.rc-time{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:4px}
+.rc-days{font-size:11px;color:var(--text3);letter-spacing:1px}
+.rc-pct{font-size:13px;font-weight:800}
+.rc-title{font-size:16px;font-weight:800;color:var(--text);margin:4px 0 10px}
+.rc-tasks{display:flex;align-items:center;gap:5px}
+.rc-task-icon{width:38px;height:38px;border-radius:50%;background:var(--bg2);border:2px solid var(--bg3);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.rc-more{background:var(--bg2);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text2);flex-shrink:0}
+.rc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:12px}
+.progress-bar-wrap{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.progress-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .6s ease}
+.rc-play{width:42px;height:42px;border-radius:50%;background:var(--accent2);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform var(--tr)}
+.rc-play:active{transform:scale(0.88)}
+.fab{position:fixed;bottom:calc(var(--nav-h)+18px);right:20px;width:58px;height:58px;border-radius:50%;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(255,214,10,.5);z-index:100;font-size:30px;color:var(--accent2);transition:transform var(--tr)}
+.fab:active{transform:scale(0.9)}
+#bottom-nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav-h);background:var(--card);border-top:1px solid var(--bg3);display:flex;align-items:center;justify-content:space-around;z-index:200;padding-bottom:var(--safe-bot)}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;cursor:pointer;border:none;background:none;font-family:var(--font);transition:var(--tr);flex:1}
+.nav-icon{font-size:22px;transition:transform var(--tr)}
+.nav-label{font-size:10px;font-weight:500;color:var(--text3);transition:color var(--tr)}
+.nav-item.active .nav-icon{transform:translateY(-2px)}
+.nav-item.active .nav-label{color:var(--accent2);font-weight:700}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex;animation:overlayIn .3s ease}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--card);border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding:12px 20px 36px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;animation:slideUp .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:40px;height:4px;background:var(--bg3);border-radius:2px;margin:0 auto 20px}
+.modal-title{font-size:22px;font-weight:800;margin-bottom:18px;color:var(--text)}
+.input-group{margin-bottom:16px}
+.input-label{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;display:block}
+.input-field{width:100%;padding:13px 16px;border:2px solid var(--bg3);border-radius:var(--radius);font-size:15px;font-family:var(--font);background:var(--bg2);color:var(--text);outline:none;transition:border-color var(--tr)}
+.input-field:focus{border-color:var(--accent2)}
+textarea.input-field{resize:vertical;min-height:100px}
+.btn{border:none;border-radius:var(--radius-xl);padding:14px 24px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--font);transition:transform var(--tr),opacity var(--tr);width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:scale(0.97);opacity:.9}
+.btn-primary{background:var(--accent2);color:#fff}
+.btn-accent{background:var(--accent);color:var(--accent2)}
+.btn-secondary{background:var(--bg2);color:var(--text);border:2px solid var(--bg3)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-sm{padding:8px 16px;font-size:13px;width:auto}
+.chip{display:inline-flex;align-items:center;justify-content:center;padding:6px 14px;border-radius:50px;font-size:12px;font-weight:600;cursor:pointer;border:2px solid var(--bg3);background:var(--bg2);color:var(--text2);transition:var(--tr)}
+.chip.active{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--bg3)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-label{font-size:15px;font-weight:600;color:var(--text)}
+.toggle-switch{width:52px;height:30px;border-radius:15px;background:var(--bg3);cursor:pointer;position:relative;transition:background var(--tr);flex-shrink:0}
+.toggle-switch.on{background:var(--accent2)}
+.toggle-switch::after{content:'';position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform var(--tr);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.toggle-switch.on::after{transform:translateX(22px)}
+.setting-row{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;transition:background var(--tr);border-radius:var(--radius)}
+.setting-row:active{background:var(--bg2)}
+.setting-icon{font-size:22px;width:40px;height:40px;border-radius:12px;background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.setting-info{flex:1}
+.setting-name{font-size:15px;font-weight:600;color:var(--text)}
+.setting-desc{font-size:12px;color:var(--text2);margin-top:2px}
+.setting-arrow{font-size:20px;color:var(--text3)}
+.section-title{font-size:13px;font-weight:700;color:var(--text2);padding:16px 20px 8px;text-transform:uppercase;letter-spacing:.5px}
+.greeting-section{padding:8px 20px 16px}
+.greeting-sub{font-size:13px;color:var(--text3);margin-bottom:6px}
+.greeting-main{font-size:28px;font-weight:900;color:var(--text);line-height:1.2;letter-spacing:-.5px}
+.filter-bar{display:flex;align-items:center;justify-content:space-between;padding:4px 20px 12px}
+.filter-btn{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:50px;background:var(--bg2);border:none;font-family:var(--font);font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;transition:var(--tr)}
+.view-btns{display:flex;background:var(--bg2);border-radius:50px;padding:4px;gap:2px}
+.view-btn{padding:6px 12px;border-radius:50px;border:none;background:transparent;font-size:16px;cursor:pointer;transition:background var(--tr)}
+.view-btn.active{background:var(--card)}
+.empty-state{text-align:center;padding:60px 32px;color:var(--text3)}
+.empty-icon{font-size:64px;margin-bottom:16px;opacity:.5}
+.empty-title{font-size:18px;font-weight:700;margin-bottom:8px;color:var(--text2)}
+.empty-desc{font-size:14px;line-height:1.6}
+.divider{height:1px;background:var(--bg3);margin:8px 0}
+#toast{position:fixed;bottom:calc(var(--nav-h)+24px);left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent2);color:#fff;padding:12px 20px;border-radius:50px;font-size:13px;font-weight:600;z-index:1000;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#zuno-wrap{position:fixed;z-index:50;cursor:grab;right:12px;bottom:calc(var(--nav-h)+80px)}
+#zuno-wrap:active{cursor:grabbing}
+#zuno-wrap.hidden{display:none}
+.zuno-body{position:relative;width:72px;height:72px}
+.zuno-bubble{position:absolute;right:76px;bottom:10px;background:var(--accent2);color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:12px;font-weight:600;min-width:140px;max-width:200px;line-height:1.4;opacity:0;transform:scale(.8) translateX(10px);transition:all .3s ease;pointer-events:none;box-shadow:var(--shadow)}
+.zuno-bubble.show{opacity:1;transform:scale(1) translateX(0)}
+.zuno-bubble::after{content:'';position:absolute;right:-6px;bottom:12px;border:6px solid transparent;border-left-color:var(--accent2);border-right:none}
+.profile-cover{height:140px;background:linear-gradient(135deg,var(--accent2),color-mix(in srgb,var(--accent2) 60%,var(--accent)));border-radius:0 0 var(--radius-xl) var(--radius-xl);position:relative;overflow:hidden}
+.profile-cover::before{content:'';position:absolute;inset:0;opacity:.08;background:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:10px 10px}
+.profile-avatar-big{width:80px;height:80px;border-radius:50%;background:var(--bg2);border:4px solid var(--card);display:flex;align-items:center;justify-content:center;font-size:36px;margin:-40px auto 0;box-shadow:var(--shadow)}
+.profile-info{text-align:center;padding:12px 20px}
+.profile-name{font-size:20px;font-weight:800;color:var(--text)}
+.profile-bio{font-size:13px;color:var(--text2);margin-top:4px;line-height:1.5}
+.level-badge{background:var(--accent);color:var(--accent2);padding:6px 14px;border-radius:50px;font-size:12px;font-weight:800;display:inline-block}
+.xp-bar-wrap{background:var(--bg3);border-radius:50px;height:8px;overflow:hidden;margin:8px 0}
+.xp-bar-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .6s ease}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.stat-card{background:var(--card);border-radius:var(--radius-lg);padding:16px;border:1px solid var(--bg3);box-shadow:var(--shadow);text-align:center}
+.stat-val{font-size:32px;font-weight:900;color:var(--text);letter-spacing:-1px}
+.stat-lbl{font-size:12px;color:var(--text2);font-weight:500;margin-top:4px}
+.chart-bars{display:flex;align-items:flex-end;gap:6px;height:100px;padding:8px 0 0}
+.chart-bar{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--accent),var(--accent2));opacity:.2;transition:opacity var(--tr);min-height:4px}
+.chart-bar.today{opacity:1}
+.chart-bar.done{opacity:.75}
+.chart-days{display:flex;gap:6px;margin-top:6px}
+.chart-day{flex:1;text-align:center;font-size:10px;color:var(--text3);font-weight:600}
+.streak-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px 0}
+.streak-dot{aspect-ratio:1;border-radius:4px;background:var(--bg3)}
+.streak-dot.done{background:var(--green);opacity:.85}
+.streak-dot.today{background:var(--accent2)}
+.achievement-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bg3)}
+.achievement-item:last-child{border-bottom:none}
+.ach-icon{font-size:26px;width:50px;height:50px;border-radius:14px;background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ach-name{font-size:14px;font-weight:700;color:var(--text)}
+.ach-desc{font-size:12px;color:var(--text2);margin-top:2px}
+.ach-badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:50px;background:var(--accent);color:var(--accent2)}
+.event-card{margin:0 16px 12px;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--bg3);background:var(--card)}
+.event-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px;background:var(--accent);color:var(--accent2)}
+.event-title{font-size:16px;font-weight:800;margin:6px 0 4px}
+.event-desc{font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:10px}
+.event-meta{display:flex;gap:14px;font-size:12px;color:var(--text3);font-weight:600;flex-wrap:wrap}
+.event-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 14px;border-top:1px solid var(--bg3)}
+.event-participants{font-size:12px;color:var(--text2);font-weight:600}
+.event-join-btn{padding:8px 20px;border-radius:50px;border:none;background:var(--accent2);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);transition:var(--tr)}
+.event-join-btn.joined{background:var(--green)}
+.post-card{background:var(--card);border:1px solid var(--bg3);box-shadow:var(--shadow);border-radius:var(--radius-lg);padding:16px;margin:0 16px 12px}
+.post-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.post-avatar{width:40px;height:40px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.post-author{font-size:14px;font-weight:700;color:var(--text)}
+.post-time{font-size:11px;color:var(--text3)}
+.post-content{font-size:14px;color:var(--text);line-height:1.6;margin-bottom:12px}
+.post-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.post-tag{font-size:11px;font-weight:600;padding:4px 10px;border-radius:50px;background:var(--bg2);color:var(--text2)}
+.post-footer{display:flex;gap:16px}
+.post-action{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);cursor:pointer;font-weight:600;border:none;background:none;font-family:var(--font)}
+.post-action.liked{color:var(--red)}
+.journal-item{background:var(--card);border:1px solid var(--bg3);border-radius:var(--radius-lg);padding:16px;margin:0 16px 12px;box-shadow:var(--shadow)}
+.journal-date{font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.journal-title{font-size:16px;font-weight:800;margin:4px 0 8px;color:var(--text)}
+.journal-content{font-size:13px;color:var(--text2);line-height:1.6}
+.run-header{text-align:center;padding-bottom:16px;border-bottom:1px solid var(--bg3);margin-bottom:16px}
+.run-title{font-size:20px;font-weight:800}
+.run-pct{font-size:48px;font-weight:900;color:var(--accent2);text-align:center}
+.run-task-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bg3);cursor:pointer}
+.run-task-row:last-child{border-bottom:none}
+.run-check{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.run-check.done{background:var(--green);border-color:var(--green);color:#fff;font-size:14px}
+.run-task-name{font-size:15px;font-weight:600;color:var(--text);transition:opacity var(--tr)}
+.run-task-name.done{opacity:.4;text-decoration:line-through}
+.group-card{background:var(--card);border:1px solid var(--bg3);border-radius:var(--radius-lg);margin:0 16px 12px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer;box-shadow:var(--shadow);transition:transform var(--tr)}
+.group-card:active{transform:scale(0.98)}
+.group-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.group-name{font-size:15px;font-weight:800;color:var(--text)}
+.group-members{font-size:12px;color:var(--text2);margin-top:2px}
+.template-card{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--radius-lg);background:var(--bg2);margin-bottom:10px;cursor:pointer;transition:var(--tr)}
+.template-card:active{transform:scale(0.98);background:var(--bg3)}
+.template-icon{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.template-name{font-size:15px;font-weight:800;color:var(--text)}
+.template-tasks{font-size:12px;color:var(--text2);margin-top:2px}
+.char-card{background:var(--bg2);border-radius:var(--radius-lg);padding:14px;cursor:pointer;transition:var(--tr);border:3px solid transparent;text-align:center}
+.char-card.selected{border-color:var(--accent2)}
+.char-card:active{transform:scale(0.97)}
+.char-name{font-size:13px;font-weight:700;color:var(--text)}
+.color-row{display:flex;gap:12px;flex-wrap:wrap}
+.color-dot{width:40px;height:40px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:transform var(--tr)}
+.color-dot.active{border-color:var(--text);transform:scale(1.15)}
+.mood-grid{display:flex;gap:8px;flex-wrap:wrap}
+.mood-btn{width:48px;height:48px;border-radius:50%;background:var(--bg2);border:2px solid var(--bg3);font-size:22px;cursor:pointer;transition:var(--tr)}
+.mood-btn.selected{border-color:var(--accent2);background:var(--accent);transform:scale(1.15)}
+#install-banner{position:fixed;top:calc(var(--safe-top)+8px);left:12px;right:12px;background:var(--accent2);color:#fff;border-radius:var(--radius-lg);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;z-index:400;box-shadow:var(--shadow-lg);transform:translateY(-120%);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+#install-banner.show{transform:translateY(0)}
+.install-text{font-size:13px;font-weight:700}
+.install-btn{background:var(--accent);color:var(--accent2);border:none;padding:8px 16px;border-radius:50px;font-size:13px;font-weight:800;cursor:pointer;font-family:var(--font)}
+.usage-big{font-size:36px;font-weight:900;color:var(--text);text-align:center;padding:16px 0 4px}
+.checklist-item{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--bg3)}
+.cl-check{width:26px;height:26px;border-radius:50%;border:2px solid var(--bg3);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.cl-check.done{background:var(--green);border-color:var(--green);color:#fff}
+.cl-text{font-size:15px;font-weight:600;color:var(--text);transition:opacity var(--tr)}
+.cl-text.done{opacity:.4;text-decoration:line-through}
+.tip-card{background:linear-gradient(135deg,var(--accent2),color-mix(in srgb,var(--accent2) 70%,var(--accent)));color:#fff;border-radius:var(--radius-lg);padding:16px;margin:0 16px 12px;position:relative;overflow:hidden}
+.tip-card::before{content:'💡';position:absolute;right:16px;top:14px;font-size:36px;opacity:.25}
+.tip-label{font-size:11px;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.tip-text{font-size:13px;font-weight:600;line-height:1.6;padding-right:40px}
+#level-up-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;flex-direction:column}
+#level-up-overlay.show{display:flex;animation:fadeIn .3s ease}
+.levelup-card{background:var(--card);border-radius:var(--radius-xl);padding:32px 40px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:bounceIn .6s cubic-bezier(.34,1.56,.64,1);text-align:center}
+.levelup-emoji{font-size:64px;display:block;margin-bottom:8px}
+.levelup-title{font-size:28px;font-weight:900;color:var(--text)}
+.levelup-sub{font-size:14px;color:var(--text2);margin-top:4px}
+@keyframes bounceIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.back-btn{width:38px;height:38px;border-radius:50%;background:var(--bg2);border:none;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text);flex-shrink:0;transition:var(--tr)}
+.back-btn:active{background:var(--bg3)}
+#ai-chat-wrap{position:fixed;right:16px;bottom:calc(var(--nav-h)+90px);z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#ai-chat-btn{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);border:none;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;box-shadow:0 4px 20px rgba(102,126,234,.4);transition:transform var(--tr)}
+#ai-chat-btn:active{transform:scale(0.9)}
+#ai-chat-panel{display:none;background:var(--card);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);border:1px solid var(--bg3);width:300px;max-height:420px;flex-direction:column;overflow:hidden}
+#ai-chat-panel.open{display:flex}
+#ai-chat-messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ai-msg{padding:10px 12px;border-radius:14px;font-size:13px;font-weight:500;line-height:1.5;max-width:85%}
+.ai-msg.bot{background:var(--bg2);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+.ai-msg.user{background:var(--accent2);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ai-msg.loading{opacity:.6}
+#ai-chat-input-row{display:flex;gap:8px;padding:10px;border-top:1px solid var(--bg3)}
+#ai-chat-input{flex:1;padding:8px 12px;border:1.5px solid var(--bg3);border-radius:50px;font-size:13px;font-family:var(--font);background:var(--bg2);color:var(--text);outline:none}
+#ai-chat-input:focus{border-color:var(--accent2)}
+#ai-send-btn{width:36px;height:36px;border-radius:50%;background:var(--accent2);border:none;color:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
+.ai-chat-header{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid var(--bg3);background:linear-gradient(135deg,#667eea,#764ba2)}
+.ai-chat-title{font-size:13px;font-weight:800;color:#fff}
+.ai-chat-close{background:rgba(255,255,255,.2);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
+.stars{display:flex;gap:4px}
+.star{font-size:24px;cursor:pointer;filter:grayscale(1);transition:filter var(--tr)}
+.star.lit{filter:grayscale(0)}
+.comm-tabs{display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
+.comm-tabs::-webkit-scrollbar{display:none}
+.comm-tab{padding:8px 16px;border-radius:50px;background:var(--bg2);border:2px solid var(--bg3);font-size:13px;font-weight:700;cursor:pointer;color:var(--text2);white-space:nowrap;transition:var(--tr);font-family:var(--font)}
+.comm-tab.active{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.divider-text{display:flex;align-items:center;gap:8px;color:var(--text3);font-size:12px;font-weight:600;margin:12px 0}
+.divider-text::before,.divider-text::after{content:'';flex:1;height:1px;background:var(--bg3)}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-logo">⚡</div>
+  <div class="splash-title">HabitFlow</div>
+  <div class="splash-sub">Bangun kebiasaan terbaikmu ✨</div>
+</div>
+
+<div id="level-up-overlay" onclick="this.classList.remove('show')">
+  <div class="levelup-card">
+    <span class="levelup-emoji" id="lu-emoji">🏆</span>
+    <div class="levelup-title" id="lu-title">Level Naik!</div>
+    <div class="levelup-sub" id="lu-sub">Kamu sekarang Level 2!</div>
+    <button class="btn btn-accent" style="margin-top:16px;width:auto;padding:12px 32px" onclick="document.getElementById('level-up-overlay').classList.remove('show')">Lanjut! 🚀</button>
+  </div>
+</div>
+
+<div class="screen active" id="screen-home">
+  <div class="top-bar">
+    <button onclick="openModal('modal-home-display')" style="background:var(--bg2);border:none;width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:18px">⚙️</button>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:20px;color:var(--accent)">✦</span>
+      <div class="pill-tabs" id="home-tabs">
+        <button class="pill-tab active" onclick="switchHomeTab('rutin',this)">Rutin</button>
+        <button class="pill-tab" onclick="switchHomeTab('checklist',this)">Checklist</button>
+      </div>
+    </div>
+  </div>
+  <div class="greeting-section">
+    <div class="greeting-sub" id="greeting-date"></div>
+    <div class="greeting-main" id="greeting-text">Selamat datang! ✨</div>
+  </div>
+
+  <div class="tip-card" id="daily-tip">
+    <div class="tip-label">💡 Saran Hari Ini</div>
+    <div class="tip-text" id="tip-text">Memuat saran...</div>
+  </div>
+
+  <div id="rutin-section">
+    <div class="filter-bar">
+      <button class="filter-btn" id="filter-btn" onclick="cycleFilter(this)">
+        <span>⚡</span><span id="filter-label">Semua</span>
+      </button>
+      <div class="view-btns">
+        <button class="view-btn active" id="view-list" onclick="switchView('list')">☰</button>
+        <button class="view-btn" id="view-time" onclick="switchView('time')">🕐</button>
+      </div>
+    </div>
+    <div id="routine-list"></div>
+  </div>
+
+  <div id="checklist-section" style="display:none">
+    <div style="padding:8px 20px 12px;display:flex;align-items:center;justify-content:space-between">
+      <div style="font-size:14px;font-weight:700;color:var(--text2)">Checklist Harian</div>
+      <button onclick="openModal('modal-add-checklist')" class="btn btn-sm btn-secondary">+ Tambah</button>
+    </div>
+    <div id="checklist-list"></div>
+  </div>
+
+  <div style="height:20px"></div>
+</div>
+
+<button class="fab" id="fab-btn" onclick="openAddRoutine()">+</button>
+
+<div class="screen" id="screen-stats">
+  <div style="padding:20px 20px 12px;font-size:26px;font-weight:900">📊 Statistik</div>
+  <div class="stats-grid" id="stats-grid"></div>
+  <div class="section-title">📈 Penyelesaian 7 Hari</div>
+  <div class="card" style="margin:0 16px">
+    <div class="chart-bars" id="weekly-chart"></div>
+    <div class="chart-days" id="weekly-days"></div>
+  </div>
+  <div class="section-title">🔥 Streak Kalender</div>
+  <div class="card" style="margin:0 16px">
+    <div class="streak-grid" id="streak-grid"></div>
+    <div style="font-size:12px;color:var(--text2);margin-top:8px;text-align:center" id="streak-label"></div>
+  </div>
+  <div class="section-title">⏱️ Waktu Penggunaan</div>
+  <div class="card" style="margin:0 16px;text-align:center">
+    <div class="usage-big" id="usage-display">0j 0m</div>
+    <div style="font-size:12px;color:var(--text2)">Total sesi hari ini</div>
+    <div style="font-size:11px;color:var(--text3);margin-top:4px" id="usage-total">Total keseluruhan: 0j 0m</div>
+  </div>
+  <div class="section-title">🏆 Pencapaian</div>
+  <div id="achievement-list" style="padding:0 16px 20px"></div>
+</div>
+
+<div class="screen" id="screen-events">
+  <div style="padding:20px 20px 4px;font-size:26px;font-weight:900">🎯 Event & Challenge</div>
+  <div style="padding:0 20px 16px;font-size:13px;color:var(--text2)">Ikuti event seru, raih XP dan hadiah!</div>
+  <div id="events-list"></div>
+</div>
+
+<div class="screen" id="screen-community">
+  <div style="padding:20px 20px 8px;display:flex;justify-content:space-between;align-items:center">
+    <div style="font-size:26px;font-weight:900">👥 Komunitas</div>
+    <button class="btn btn-sm btn-primary" onclick="openModal('modal-share-post')">+ Bagikan</button>
+  </div>
+  <div class="comm-tabs" id="comm-tabs">
+    <button class="comm-tab active" onclick="switchCommTab('feed',this)">📰 Feed</button>
+    <button class="comm-tab" onclick="switchCommTab('groups',this)">👥 Grup</button>
+    <button class="comm-tab" onclick="switchCommTab('leaderboard',this)">🏆 Papan Skor</button>
+  </div>
+  <div id="comm-feed"></div>
+  <div id="comm-groups" style="display:none"></div>
+  <div id="comm-leaderboard" style="display:none"></div>
+</div>
+
+<div class="screen" id="screen-profile">
+  <div class="profile-cover">
+    <div style="position:absolute;top:14px;right:16px">
+      <button onclick="openModal('modal-edit-profile')" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:7px 14px;border-radius:50px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font)">Edit Profil</button>
+    </div>
+  </div>
+  <div class="profile-avatar-big" id="profile-avatar-big">😊</div>
+  <div class="profile-info">
+    <div class="profile-name" id="profile-name-display">Pengguna HabitFlow</div>
+    <div class="profile-bio" id="profile-bio-display">Sedang membangun kebiasaan baik ✨</div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+      <div class="level-badge" id="profile-level-badge">🌱 Level 1</div>
+    </div>
+    <div style="margin-top:12px;padding:0 8px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px">
+        <span>XP Progress</span><span id="profile-xp-text">0 / 100 XP</span>
+      </div>
+      <div class="xp-bar-wrap"><div class="xp-bar-fill" id="profile-xp-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="section-title">⚙️ Pengaturan</div>
+  <div class="setting-row" onclick="openModal('modal-appearance')">
+    <div class="setting-icon">🎨</div>
+    <div class="setting-info"><div class="setting-name">Tampilan & Tema</div><div class="setting-desc">Warna, font, latar belakang</div></div>
+    <div class="setting-arrow">›</div>
+  </div>
+  <div class="setting-row" onclick="openModal('modal-notif-settings')">
+    <div class="setting-icon">🔔</div>
+    <div class="setting-info"><div class="setting-name">Notifikasi</div><div class="setting-desc">Pengingat rutinitas harian</div></div>
+    <div class="setting-arrow">›</div>
+  </div>
+  <div class="setting-row" onclick="openModal('modal-language')">
+    <div class="setting-icon">🌍</div>
+    <div class="setting-info"><div class="setting-name">Bahasa / Language</div><div class="setting-desc" id="lang-setting-desc">Bahasa Indonesia</div></div>
+    <div class="setting-arrow">›</div>
+  </div>
+  <div class="setting-row" onclick="openModal('modal-character')">
+    <div class="setting-icon">🦸</div>
+    <div class="setting-info"><div class="setting-name">Karakter Pendamping</div><div class="setting-desc">Ganti karakter animasimu</div></div>
+    <div class="setting-arrow">›</div>
+  </div>
+  <div class="setting-row" onclick="navToScreen('screen-journal')">
+    <div class="setting-icon">📝</div>
+    <div class="setting-info"><div class="setting-name">Jurnal Harian</div><div class="setting-desc">Catatan mood dan refleksi</div></div>
+    <div class="setting-arrow">›</div>
+  </div>
+  <div class="setting-row" onclick="openModal('modal-templates')">
+    <div class="setting-icon">📋</div>
+    <div class="setting-info"><div class="setting-name">Template Rutinitas</div><div class="setting-desc">Batman, Spiderman & 25+ tokoh</div></div>
+    <div class="setting-arrow">›</div>
+  </div>
+  <div class="setting-row" onclick="openModal('modal-account')">
+    <div class="setting-icon">👤</div>
+    <div class="setting-info"><div class="setting-name">Akun & Data</div><div class="setting-desc">Backup, export, dan reset data</div></div>
+    <div class="setting-arrow">›</div>
+  </div>
+  <div class="setting-row" onclick="openModal('modal-home-display')">
+    <div class="setting-icon">🖥️</div>
+    <div class="setting-info"><div class="setting-name">Pengaturan Layar Beranda</div><div class="setting-desc">Tampilan kartu rutinitas</div></div>
+    <div class="setting-arrow">›</div>
+  </div>
+  <div style="height:32px"></div>
+</div>
+
+<div class="screen" id="screen-journal">
+  <div class="top-bar">
+    <button class="back-btn" onclick="navToScreen('screen-profile')">‹</button>
+    <div style="font-size:18px;font-weight:800">📝 Jurnal Harian</div>
+    <button onclick="openModal('modal-add-journal')" style="width:40px;height:40px;border-radius:50%;background:var(--accent);border:none;font-size:22px;color:var(--accent2);cursor:pointer;font-weight:700;display:flex;align-items:center;justify-content:center">+</button>
+  </div>
+  <div id="journal-list" style="padding:8px 0"></div>
+</div>
+
+<div class="modal-overlay" id="modal-add-routine">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">✨ Tambah Rutinitas</div>
+    <div class="input-group">
+      <div class="input-label">Nama Rutinitas</div>
+      <input class="input-field" id="routine-name-input" placeholder="contoh: Rutinitas Pagi">
+    </div>
+    <div class="input-group">
+      <div class="input-label">Emoji Ikon</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="emoji-picker">
+        <span onclick="selectEmoji(this,'☀️')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px;background:var(--accent)">☀️</span>
+        <span onclick="selectEmoji(this,'🌙')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">🌙</span>
+        <span onclick="selectEmoji(this,'💪')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">💪</span>
+        <span onclick="selectEmoji(this,'📚')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">📚</span>
+        <span onclick="selectEmoji(this,'🏃')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">🏃</span>
+        <span onclick="selectEmoji(this,'🧘')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">🧘</span>
+        <span onclick="selectEmoji(this,'💧')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">💧</span>
+        <span onclick="selectEmoji(this,'🍎')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">🍎</span>
+        <span onclick="selectEmoji(this,'🎯')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">🎯</span>
+        <span onclick="selectEmoji(this,'✍️')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">✍️</span>
+        <span onclick="selectEmoji(this,'🎵')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">🎵</span>
+        <span onclick="selectEmoji(this,'🧠')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">🧠</span>
+        <span onclick="selectEmoji(this,'🏋️')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">🏋️</span>
+        <span onclick="selectEmoji(this,'🌿')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">🌿</span>
+        <span onclick="selectEmoji(this,'⚡')" style="font-size:26px;cursor:pointer;padding:6px;border-radius:8px">⚡</span>
+      </div>
+    </div>
+    <div class="input-group">
+      <div class="input-label">Waktu Mulai</div>
+      <input class="input-field" type="time" id="routine-time-input" value="07:00">
+    </div>
+    <div class="input-group">
+      <div class="input-label">Hari Pengulangan</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="day-picker">
+        <span class="chip active" data-day="0" onclick="toggleDay(this)">Min</span>
+        <span class="chip active" data-day="1" onclick="toggleDay(this)">Sen</span>
+        <span class="chip active" data-day="2" onclick="toggleDay(this)">Sel</span>
+        <span class="chip active" data-day="3" onclick="toggleDay(this)">Rab</span>
+        <span class="chip active" data-day="4" onclick="toggleDay(this)">Kam</span>
+        <span class="chip active" data-day="5" onclick="toggleDay(this)">Jum</span>
+        <span class="chip active" data-day="6" onclick="toggleDay(this)">Sab</span>
+      </div>
+    </div>
+    <div class="input-group">
+      <div class="input-label">Tugas dalam Rutinitas</div>
+      <div id="task-list-edit"></div>
+      <button onclick="addTaskField()" class="btn btn-secondary" style="margin-top:8px;padding:10px">+ Tambah Tugas</button>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeModal('modal-add-routine')">Batal</button>
+      <button class="btn btn-primary" style="flex:2" onclick="saveRoutine()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-run-routine">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div id="run-routine-content"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-home-display">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Pengaturan Layar Beranda</div>
+    <div style="background:var(--bg2);border-radius:50px;padding:4px;display:flex;margin-bottom:20px">
+      <button class="pill-tab active" style="flex:1" onclick="this.parentElement.querySelectorAll('.pill-tab').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Daftar</button>
+      <button class="pill-tab" style="flex:1" onclick="this.parentElement.querySelectorAll('.pill-tab').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Linimasa 🔒</button>
+    </div>
+    <div style="background:var(--bg2);border-radius:var(--radius-lg);padding:14px;margin-bottom:20px">
+      <div style="font-size:12px;color:var(--text2);font-weight:700;margin-bottom:10px">Pratinjau</div>
+      <div style="background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <div style="font-size:12px;color:var(--text2)">⏰ AM 9:00 &nbsp;📅 M·S·S·R·K·J·S</div>
+          <div style="font-size:13px;font-weight:800;color:var(--red)">99%</div>
+        </div>
+        <div style="font-size:15px;font-weight:800;margin-bottom:10px">Rutinitas pagi hari</div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;gap:6px">
+            <div class="rc-task-icon">💧</div><div class="rc-task-icon">🛏️</div><div class="rc-task-icon">📚</div>
+            <div class="rc-more">+6</div>
+          </div>
+          <button class="rc-play"><svg viewBox="0 0 24 24" width="16" height="16"><polygon points="5,3 19,12 5,21" fill="white"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="toggle-row"><span class="toggle-label">Titik awal</span><div class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div>
+    <div class="toggle-row"><span class="toggle-label">Hari Pengulangan</span><div class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div>
+    <div class="toggle-row"><span class="toggle-label">Progres</span><div class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div>
+    <div class="toggle-row"><span class="toggle-label">Ikon tugas</span><div class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div>
+    <div style="height:16px"></div>
+    <button class="btn btn-primary" onclick="closeModal('modal-home-display');showToast('✅ Pengaturan disimpan!')">Terapkan</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-appearance">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🎨 Tampilan & Tema</div>
+    <div class="input-label">Mode Tampilan</div>
+    <div style="display:flex;gap:10px;margin-bottom:20px">
+      <button class="btn btn-secondary" style="flex:1" onclick="setThemeMode('light')">☀️ Terang</button>
+      <button class="btn btn-secondary" style="flex:1" onclick="setThemeMode('dark')">🌙 Gelap</button>
+    </div>
+    <div class="input-label">Warna Aksen</div>
+    <div class="color-row" style="margin-bottom:20px">
+      <div class="color-dot active" style="background:#FFD60A" onclick="setThemeColor('yellow',this)" title="Kuning"></div>
+      <div class="color-dot" style="background:#a855f7" onclick="setThemeColor('purple',this)" title="Ungu"></div>
+      <div class="color-dot" style="background:#10b981" onclick="setThemeColor('green',this)" title="Hijau"></div>
+      <div class="color-dot" style="background:#3b82f6" onclick="setThemeColor('blue',this)" title="Biru"></div>
+      <div class="color-dot" style="background:#f43f5e" onclick="setThemeColor('rose',this)" title="Merah"></div>
+      <div class="color-dot" style="background:#f97316" onclick="setThemeColor('orange',this)" title="Oranye"></div>
+      <div class="color-dot" style="background:#14b8a6" onclick="setThemeColor('teal',this)" title="Teal"></div>
+    </div>
+    <div class="input-label">Font</div>
+    <div style="display:flex;gap:10px;margin-bottom:20px">
+      <button class="btn btn-secondary" style="flex:1" onclick="setFont('poppins')">Poppins</button>
+      <button class="btn btn-secondary" style="flex:1" onclick="setFont('inter')">Inter</button>
+    </div>
+    <div class="input-label">Latar Belakang</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+      <div onclick="setBg('default',this)" style="padding:10px 16px;border-radius:var(--radius);background:#fff;border:2px solid var(--accent);cursor:pointer;font-size:13px;font-weight:700">⬜ Default</div>
+      <div onclick="setBg('warm',this)" style="padding:10px 16px;border-radius:var(--radius);background:linear-gradient(135deg,#fff8e1,#fff3e0);border:2px solid var(--bg3);cursor:pointer;font-size:13px;font-weight:700">🌅 Hangat</div>
+      <div onclick="setBg('cool',this)" style="padding:10px 16px;border-radius:var(--radius);background:linear-gradient(135deg,#e8f5e9,#e3f2fd);border:2px solid var(--bg3);cursor:pointer;font-size:13px;font-weight:700">🌿 Sejuk</div>
+      <div onclick="setBg('mint',this)" style="padding:10px 16px;border-radius:var(--radius);background:linear-gradient(135deg,#f0fff4,#e6ffed);border:2px solid var(--bg3);cursor:pointer;font-size:13px;font-weight:700">🌱 Mint</div>
+    </div>
+    <button class="btn btn-primary" onclick="closeModal('modal-appearance');showToast('🎨 Tampilan disimpan!')">Simpan Tampilan</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-notif-settings">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🔔 Pengaturan Notifikasi</div>
+    <div class="toggle-row"><span class="toggle-label">Aktifkan Notifikasi</span><div class="toggle-switch on" id="notif-main" onclick="toggleSetting(this,'notif')"></div></div>
+    <div class="toggle-row"><span class="toggle-label">Pengingat Rutinitas</span><div class="toggle-switch on" id="notif-routine" onclick="this.classList.toggle('on')"></div></div>
+    <div class="toggle-row"><span class="toggle-label">Pengingat Malam (21:00)</span><div class="toggle-switch on" id="notif-night" onclick="this.classList.toggle('on')"></div></div>
+    <div class="toggle-row"><span class="toggle-label">Notifikasi Event</span><div class="toggle-switch on" id="notif-event" onclick="this.classList.toggle('on')"></div></div>
+    <div class="toggle-row"><span class="toggle-label">Update Komunitas</span><div class="toggle-switch" id="notif-comm" onclick="this.classList.toggle('on')"></div></div>
+    <div class="input-group" style="margin-top:16px">
+      <div class="input-label">Waktu Pengingat Default</div>
+      <input class="input-field" type="time" value="07:00" id="default-reminder-time">
+    </div>
+    <button class="btn btn-primary" style="margin-bottom:10px" onclick="requestNotifPerm()">🔔 Aktifkan Notifikasi Browser</button>
+    <button class="btn btn-secondary" onclick="closeModal('modal-notif-settings');showToast('🔔 Pengaturan notifikasi disimpan!')">Simpan</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-language">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🌍 Bahasa / Language</div>
+    <div onclick="setLanguage('id')" id="lang-id-row" style="padding:16px;border-radius:var(--radius-lg);background:var(--accent);margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-weight:800;font-size:16px">🇮🇩 Bahasa Indonesia</div><div style="font-size:12px;opacity:.7">Tampilkan aplikasi dalam Bahasa Indonesia</div></div>
+      <div id="lang-id-check" style="font-size:20px">✅</div>
+    </div>
+    <div onclick="setLanguage('en')" id="lang-en-row" style="padding:16px;border-radius:var(--radius-lg);background:var(--bg2);cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-weight:800;font-size:16px">🇬🇧 English</div><div style="font-size:12px;color:var(--text2)">Display app in English</div></div>
+      <div id="lang-en-check" style="font-size:20px;opacity:0">✅</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-character">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🦸 Pilih Karakter Pendamping</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:16px">Karakter yang akan menemani rutinasmu setiap hari!</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" id="character-grid"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-templates">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📋 Template Rutinitas Tokoh</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:16px">Rutinitas terinspirasi dari tokoh-tokoh legendaris 🦸</div>
+    <div id="template-list"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-journal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📝 Tulis Jurnal</div>
+    <div class="input-group">
+      <div class="input-label">Bagaimana perasaanmu hari ini?</div>
+      <div class="mood-grid" id="mood-picker">
+        <button class="mood-btn" onclick="selectMood(this,'😊')">😊</button>
+        <button class="mood-btn" onclick="selectMood(this,'😄')">😄</button>
+        <button class="mood-btn" onclick="selectMood(this,'😐')">😐</button>
+        <button class="mood-btn" onclick="selectMood(this,'😔')">😔</button>
+        <button class="mood-btn" onclick="selectMood(this,'😤')">😤</button>
+        <button class="mood-btn" onclick="selectMood(this,'😴')">😴</button>
+        <button class="mood-btn" onclick="selectMood(this,'🥳')">🥳</button>
+        <button class="mood-btn" onclick="selectMood(this,'😰')">😰</button>
+        <button class="mood-btn" onclick="selectMood(this,'🤩')">🤩</button>
+        <button class="mood-btn" onclick="selectMood(this,'😌')">😌</button>
+      </div>
+    </div>
+    <div class="input-group">
+      <div class="input-label">Judul</div>
+      <input class="input-field" id="journal-title-input" placeholder="Judul catatan...">
+    </div>
+    <div class="input-group">
+      <div class="input-label">Isi Jurnal</div>
+      <textarea class="input-field" id="journal-content-input" placeholder="Ceritakan harimu, pencapaianmu, atau apa saja..." style="min-height:130px"></textarea>
+    </div>
+    <div class="input-group">
+      <div class="input-label">Rating hari ini</div>
+      <div class="stars" id="journal-stars">
+        <span class="star lit" onclick="setJournalRating(1)">⭐</span>
+        <span class="star lit" onclick="setJournalRating(2)">⭐</span>
+        <span class="star lit" onclick="setJournalRating(3)">⭐</span>
+        <span class="star" onclick="setJournalRating(4)">⭐</span>
+        <span class="star" onclick="setJournalRating(5)">⭐</span>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveJournal()">💾 Simpan Jurnal</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-share-post">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📤 Bagikan ke Komunitas</div>
+    <div class="input-group">
+      <div class="input-label">Cerita Rutinitas Kamu</div>
+      <textarea class="input-field" id="post-content-input" placeholder="Hari ini saya berhasil menyelesaikan..."></textarea>
+    </div>
+    <div class="input-group">
+      <div class="input-label">Tag (pilih satu atau lebih)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="post-tags">
+        <span class="chip active" onclick="this.classList.toggle('active')">#PagiProduktif</span>
+        <span class="chip" onclick="this.classList.toggle('active')">#OlahragaHarian</span>
+        <span class="chip" onclick="this.classList.toggle('active')">#Meditasi</span>
+        <span class="chip" onclick="this.classList.toggle('active')">#Belajar</span>
+        <span class="chip" onclick="this.classList.toggle('active')">#Nutrisi</span>
+        <span class="chip" onclick="this.classList.toggle('active')">#Produktif</span>
+        <span class="chip" onclick="this.classList.toggle('active')">#SelfCare</span>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="sharePost()">🚀 Bagikan!</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-account">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">👤 Akun & Data</div>
+    <div class="input-group">
+      <div class="input-label">Nama Tampilan</div>
+      <input class="input-field" id="account-name-input" placeholder="Nama kamu...">
+    </div>
+    <div class="input-group">
+      <div class="input-label">Email (opsional)</div>
+      <input class="input-field" id="account-email-input" type="email" placeholder="email@contoh.com">
+    </div>
+    <button class="btn btn-primary" onclick="saveAccount()" style="margin-bottom:12px">💾 Simpan Akun</button>
+    <div class="divider-text">Data</div>
+    <button class="btn btn-secondary" style="margin-bottom:10px" onclick="exportData()">📤 Export Data (JSON)</button>
+    <button class="btn btn-secondary" style="margin-bottom:10px" onclick="importData()">📥 Import Data</button>
+    <input type="file" id="import-file-input" accept=".json" style="display:none" onchange="processImport(event)">
+    <button class="btn btn-danger" onclick="confirmReset()">🗑️ Reset Semua Data</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-edit-profile">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">✏️ Edit Profil</div>
+    <div class="input-group">
+      <div class="input-label">Nama</div>
+      <input class="input-field" id="edit-name-input" placeholder="Nama kamu">
+    </div>
+    <div class="input-group">
+      <div class="input-label">Bio</div>
+      <input class="input-field" id="edit-bio-input" placeholder="Bio singkat...">
+    </div>
+    <div class="input-group">
+      <div class="input-label">Avatar Emoji</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="avatar-picker">
+        <span onclick="selectAvatar(this,'😊')" style="font-size:30px;cursor:pointer;padding:6px;border-radius:8px;background:var(--accent)">😊</span>
+        <span onclick="selectAvatar(this,'😎')" style="font-size:30px;cursor:pointer;padding:6px;border-radius:8px">😎</span>
+        <span onclick="selectAvatar(this,'🦸')" style="font-size:30px;cursor:pointer;padding:6px;border-radius:8px">🦸</span>
+        <span onclick="selectAvatar(this,'🧑‍💻')" style="font-size:30px;cursor:pointer;padding:6px;border-radius:8px">🧑‍💻</span>
+        <span onclick="selectAvatar(this,'🏃')" style="font-size:30px;cursor:pointer;padding:6px;border-radius:8px">🏃</span>
+        <span onclick="selectAvatar(this,'🧘')" style="font-size:30px;cursor:pointer;padding:6px;border-radius:8px">🧘</span>
+        <span onclick="selectAvatar(this,'🎯')" style="font-size:30px;cursor:pointer;padding:6px;border-radius:8px">🎯</span>
+        <span onclick="selectAvatar(this,'⚡')" style="font-size:30px;cursor:pointer;padding:6px;border-radius:8px">⚡</span>
+        <span onclick="selectAvatar(this,'🦊')" style="font-size:30px;cursor:pointer;padding:6px;border-radius:8px">🦊</span>
+        <span onclick="selectAvatar(this,'🐉')" style="font-size:30px;cursor:pointer;padding:6px;border-radius:8px">🐉</span>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveProfile()">Simpan Profil</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-checklist">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">✅ Tambah Item Checklist</div>
+    <div class="input-group">
+      <div class="input-label">Nama Tugas</div>
+      <input class="input-field" id="cl-item-input" placeholder="contoh: Minum air putih 8 gelas">
+    </div>
+    <button class="btn btn-primary" onclick="addChecklistItem()">Tambah</button>
+  </div>
+</div>
+
+<div id="install-banner">
+  <div class="install-text">⬇️ Install HabitFlow</div>
+  <button class="install-btn" id="install-btn">Install App</button>
+</div>
+
+<div id="toast"></div>
+
+<div id="zuno-wrap">
+  <div class="zuno-body">
+    <svg id="zuno-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" width="70" height="70" onclick="zunoToggle()"></svg>
+    <div class="zuno-bubble" id="zuno-bubble"></div>
+  </div>
+</div>
+
+<div id="ai-chat-wrap">
+  <div id="ai-chat-panel">
+    <div class="ai-chat-header">
+      <div class="ai-chat-title">🤖 HabitBot - Asisten AI</div>
+      <button class="ai-chat-close" onclick="toggleAIChat()">×</button>
+    </div>
+    <div id="ai-chat-messages"></div>
+    <div id="ai-chat-input-row">
+      <input id="ai-chat-input" placeholder="Tanya apa saja..." onkeydown="if(event.key==='Enter')sendAIMessage()">
+      <button id="ai-send-btn" onclick="sendAIMessage()">➤</button>
+    </div>
+  </div>
+  <button id="ai-chat-btn" onclick="toggleAIChat()" title="Asisten AI">🤖</button>
+</div>
+
+<nav id="bottom-nav">
+  <button class="nav-item active" onclick="navTo('screen-home',this)" id="nav-home">
+    <span class="nav-icon">🏠</span><span class="nav-label">Beranda</span>
+  </button>
+  <button class="nav-item" onclick="navTo('screen-stats',this)" id="nav-stats">
+    <span class="nav-icon">📊</span><span class="nav-label">Statistik</span>
+  </button>
+  <button class="nav-item" onclick="navTo('screen-events',this)" id="nav-events">
+    <span class="nav-icon">🎯</span><span class="nav-label">Event</span>
+  </button>
+  <button class="nav-item" onclick="navTo('screen-community',this)" id="nav-community">
+    <span class="nav-icon">👥</span><span class="nav-label">Komunitas</span>
+  </button>
+  <button class="nav-item" onclick="navTo('screen-profile',this)" id="nav-profile">
+    <span class="nav-icon">👤</span><span class="nav-label">Profil</span>
+  </button>
+</nav>
+
+<script>
+const LEVELS = [
+  {lvl:1,name:'Pemula',emoji:'🌱',xpNeeded:100},
+  {lvl:2,name:'Antusias',emoji:'🌿',xpNeeded:250},
+  {lvl:3,name:'Konsisten',emoji:'🌳',xpNeeded:500},
+  {lvl:4,name:'Disiplin',emoji:'⚡',xpNeeded:900},
+  {lvl:5,name:'Profesional',emoji:'🔥',xpNeeded:1500},
+  {lvl:6,name:'Master',emoji:'💎',xpNeeded:2500},
+  {lvl:7,name:'Legenda',emoji:'🏆',xpNeeded:4000},
+  {lvl:8,name:'Grandmaster',emoji:'👑',xpNeeded:999999}
+];
+
+const DAILY_TIPS_ID = [
+  'Mulai dengan kebiasaan kecil. Konsistensi 5 menit sehari lebih baik dari 1 jam sekali seminggu.',
+  'Minum segelas air putih setelah bangun tidur untuk memulai hari dengan baik.',
+  'Set niat harianmu sekarang: apa satu hal yang ingin kamu capai hari ini?',
+  'Gerakan 10 menit bisa meningkatkan energi dan fokusmu sepanjang hari.',
+  'Istirahat 5 menit setiap jam kerja meningkatkan produktivitas hingga 20%.',
+  'Tulis 3 hal yang kamu syukuri hari ini untuk meningkatkan mood positif.',
+  'Matikan notifikasi saat fokus bekerja. Deep work menghasilkan hasil terbaik.',
+  'Tidur 7-8 jam malam ini untuk performa optimal besok.',
+  'Coba teknik Pomodoro: 25 menit fokus, 5 menit istirahat.',
+  'Meditasi 10 menit pagi hari bisa mengurangi stres sepanjang hari.',
+  'Olahraga ringan seperti jalan kaki 20 menit meningkatkan kreativitas.',
+  'Jangan lupa menghubungi orang yang kamu sayangi hari ini.',
+  'Baca setidaknya 10 halaman buku setiap hari untuk terus berkembang.',
+  'Kurangi screen time 1 jam sebelum tidur untuk kualitas tidur lebih baik.',
+  'Makanlah dengan penuh perhatian, nikmati setiap suapan tanpa distraksi.',
+  'Luangkan waktu untuk meregangkan badan setiap 2 jam.',
+  'Tuliskan tujuan minggu ini di kertas untuk meningkatkan komitmen.',
+  'Cobalah belajar 1 hal baru hari ini, sekecil apapun.',
+  'Batasi penggunaan media sosial untuk meningkatkan fokus dan ketenangan.',
+  'Bersihkan area kerjamu sekarang - lingkungan bersih = pikiran bersih.'
+];
+
+const DAILY_TIPS_EN = [
+  'Start with tiny habits. 5 minutes daily consistency beats 1 hour once a week.',
+  'Drink a glass of water after waking up to kickstart your day.',
+  'Set your daily intention: what one thing do you want to achieve today?',
+  '10 minutes of movement can boost your energy and focus all day.',
+  'A 5-minute break every hour increases productivity by up to 20%.',
+  'Write down 3 things you are grateful for today to boost positive mood.',
+  'Turn off notifications when focused. Deep work produces the best results.',
+  'Sleep 7-8 hours tonight for optimal performance tomorrow.',
+  'Try the Pomodoro technique: 25 minutes focus, 5 minutes break.',
+  'A 10-minute morning meditation can reduce stress throughout the day.'
+];
+
+let state = {
+  routines: [],
+  checklists: [],
+  journals: [],
+  posts: [],
+  profile: { name:'Pengguna HabitFlow', bio:'Sedang membangun kebiasaan baik ✨', avatar:'😊', email:'' },
+  settings: { dark:false, lang:'id', themeColor:'yellow', font:'poppins', character:'zuno', notif:true, bg:'default' },
+  xp: 0,
+  level: 1,
+  streak: 0,
+  lastStreakDate: null,
+  completions: {},
+  usageStart: Date.now(),
+  totalUsageSessions: 0,
+  achievements: {},
+  joinedEvents: []
+};
+
+let selectedEmoji = '☀️';
+let selectedDays = [0,1,2,3,4,5,6];
+let selectedMood = '😊';
+let selectedAvatar = '😊';
+let journalRating = 3;
+let deferredInstallPrompt = null;
+let filterState = 'all';
+let currentView = 'list';
+let aiChatOpen = false;
+let localPosts = [];
+let aiHistory = [];
+let currentCommTab = 'feed';
+
+function saveState() {
+  try {
+    const s = JSON.parse(JSON.stringify(state));
+    s.totalUsageSessions = (s.totalUsageSessions||0) + (Date.now() - s.usageStart);
+    s.usageStart = Date.now();
+    localStorage.setItem('habitflow_v2', JSON.stringify(s));
+  } catch(e){ console.warn('Save failed:', e); }
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('habitflow_v2');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed, settings: {...state.settings, ...(parsed.settings||{})}, profile: {...state.profile, ...(parsed.profile||{})} };
+    }
+  } catch(e){ console.warn('Load failed:', e); }
+  state.usageStart = Date.now();
+  if (!state.completions) state.completions = {};
+  if (!state.achievements) state.achievements = {};
+  if (!state.joinedEvents) state.joinedEvents = [];
+  if (!state.journals) state.journals = [];
+  if (!state.checklists) state.checklists = [];
+  if (!state.posts) state.posts = [];
+  if (!state.routines) state.routines = [];
+}
+
+const GREETINGS_ID = {
+  earlyMorning: ['Waktunya bangun, hero! ⭐', 'Pagi buta yang bersemangat! 🌟', 'Kamu luar biasa sudah bangun sepagi ini! ⚡'],
+  morning: ['Selamat pagi yang produktif! ☀️', 'Ini adalah pagi yang indah.', 'Pagi ini adalah kesempatan baru! 🌅'],
+  afternoon: ['Ini adalah siang yang produktif.', 'Tetap semangat di siang hari! 💪', 'Selamat siang yang penuh energi! ⚡'],
+  evening: ['Ini adalah sore yang damai.', 'Sore yang sempurna untuk rutinitas! 🌇', 'Sore produktif menunggumu! ✨'],
+  night: ['Ini adalah malam yang tenang.', 'Malam hari yang baik untuk refleksi. 🌙', 'Selamat malam! Jangan lupa istirahat. 💫']
+};
+const GREETINGS_EN = {
+  earlyMorning: ['Rise and shine, hero! ⭐', 'Early bird gets the worm! 🌟', "Amazing that you're up this early! ⚡"],
+  morning: ['Good productive morning! ☀️', 'This is a beautiful morning.', 'Morning is a new opportunity! 🌅'],
+  afternoon: ['This is a productive afternoon.', 'Keep going this afternoon! 💪', 'Energetic afternoon ahead! ⚡'],
+  evening: ['This is a peaceful evening.', 'Perfect evening for routines! 🌇', 'Productive evening awaits! ✨'],
+  night: ['This is a calm night.', 'Good night for reflection. 🌙', "Good night! Don't forget to rest. 💫"]
+};
+
+function updateGreeting() {
+  const h = new Date().getHours();
+  const G = state.settings.lang === 'en' ? GREETINGS_EN : GREETINGS_ID;
+  let arr;
+  if (h < 5) arr = G.earlyMorning;
+  else if (h < 12) arr = G.morning;
+  else if (h < 15) arr = G.afternoon;
+  else if (h < 19) arr = G.evening;
+  else arr = G.night;
+  const dateEl = document.getElementById('greeting-date');
+  const textEl = document.getElementById('greeting-text');
+  if (dateEl) dateEl.textContent = new Date().toLocaleDateString(state.settings.lang==='en'?'en-US':'id-ID', {weekday:'long',day:'numeric',month:'long'});
+  if (textEl) textEl.textContent = arr[Math.floor(Math.random() * arr.length)];
+  const tips = state.settings.lang === 'en' ? DAILY_TIPS_EN : DAILY_TIPS_ID;
+  const tipEl = document.getElementById('tip-text');
+  if (tipEl) tipEl.textContent = tips[new Date().getDate() % tips.length];
+}
+
+function navTo(screenId, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const screen = document.getElementById(screenId);
+  if (screen) screen.classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (screenId === 'screen-stats') renderStats();
+  if (screenId === 'screen-events') renderEvents();
+  if (screenId === 'screen-community') renderCommunity();
+  if (screenId === 'screen-profile') renderProfile();
+  const fab = document.getElementById('fab-btn');
+  if (fab) fab.style.display = screenId === 'screen-home' ? 'flex' : 'none';
+}
+
+function navToScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const screen = document.getElementById(screenId);
+  if (screen) screen.classList.add('active');
+  if (screenId === 'screen-journal') renderJournal();
+  const fab = document.getElementById('fab-btn');
+  if (fab) fab.style.display = 'none';
+}
+
+function openModal(id) {
+  const m = document.getElementById(id);
+  if (!m) return;
+  m.classList.add('open');
+  if (id === 'modal-account') {
+    const ni = document.getElementById('account-name-input');
+    const ei = document.getElementById('account-email-input');
+    if (ni) ni.value = state.profile.name || '';
+    if (ei) ei.value = state.profile.email || '';
+  }
+  if (id === 'modal-edit-profile') {
+    const ni = document.getElementById('edit-name-input');
+    const bi = document.getElementById('edit-bio-input');
+    if (ni) ni.value = state.profile.name || '';
+    if (bi) bi.value = state.profile.bio || '';
+    selectedAvatar = state.profile.avatar || '😊';
+    document.querySelectorAll('#avatar-picker span').forEach(s => {
+      s.style.background = s.textContent === selectedAvatar ? 'var(--accent)' : '';
+    });
+  }
+  if (id === 'modal-character') renderCharacters();
+  if (id === 'modal-templates') renderTemplates();
+  if (id === 'modal-add-journal') {
+    document.getElementById('journal-title-input').value = '';
+    document.getElementById('journal-content-input').value = '';
+    selectedMood = '😊';
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+    setJournalRating(3);
+  }
+  if (id === 'modal-add-routine') initAddRoutineModal();
+}
+
+function closeModal(id) {
+  const m = document.getElementById(id);
+  if (m) m.classList.remove('open');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) closeModal(this.id);
+    });
+  });
+});
+
+function switchHomeTab(tab, btn) {
+  document.querySelectorAll('#home-tabs .pill-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const rutin = document.getElementById('rutin-section');
+  const cl = document.getElementById('checklist-section');
+  const fab = document.getElementById('fab-btn');
+  if (tab === 'rutin') {
+    rutin.style.display = ''; cl.style.display = 'none';
+    if (fab) { fab.style.display = 'flex'; fab.textContent = '+'; fab.onclick = openAddRoutine; }
+  } else {
+    rutin.style.display = 'none'; cl.style.display = '';
+    renderChecklists();
+    if (fab) { fab.style.display = 'flex'; fab.textContent = '+'; fab.onclick = () => openModal('modal-add-checklist'); }
+  }
+}
+
+function cycleFilter(btn) {
+  const states = ['all','active','done'];
+  const labels_id = ['Semua', 'Aktif', 'Selesai'];
+  const labels_en = ['All', 'Active', 'Done'];
+  const labels = state.settings.lang === 'en' ? labels_en : labels_id;
+  let idx = states.indexOf(filterState);
+  idx = (idx + 1) % states.length;
+  filterState = states[idx];
+  document.getElementById('filter-label').textContent = labels[idx];
+  renderHomeRoutines();
+}
+
+function switchView(v) {
+  currentView = v;
+  document.getElementById('view-list').classList.toggle('active', v === 'list');
+  document.getElementById('view-time').classList.toggle('active', v === 'time');
+  renderHomeRoutines();
+}
+</script>
+<script>
+function openAddRoutine() { openModal('modal-add-routine'); }
+
+function initAddRoutineModal() {
+  selectedEmoji = '☀️';
+  selectedDays = [0,1,2,3,4,5,6];
+  document.getElementById('routine-name-input').value = '';
+  document.getElementById('routine-time-input').value = '07:00';
+  document.getElementById('task-list-edit').innerHTML = '';
+  document.querySelectorAll('#emoji-picker span').forEach((s,i) => { s.style.background = i === 0 ? 'var(--accent)' : ''; });
+  document.querySelectorAll('#day-picker .chip').forEach(c => c.classList.add('active'));
+  addTaskField();
+}
+
+function selectEmoji(el, emoji) {
+  selectedEmoji = emoji;
+  document.querySelectorAll('#emoji-picker span').forEach(s => s.style.background = '');
+  el.style.background = 'var(--accent)';
+}
+
+function toggleDay(el) {
+  el.classList.toggle('active');
+  const day = parseInt(el.dataset.day);
+  if (el.classList.contains('active')) { if (!selectedDays.includes(day)) selectedDays.push(day); }
+  else { selectedDays = selectedDays.filter(d => d !== day); }
+}
+
+function addTaskField() {
+  const container = document.getElementById('task-list-edit');
+  const div = document.createElement('div');
+  div.style.cssText = 'display:flex;align-items:center;gap:8px;margin-bottom:8px';
+  const emojiSpan = document.createElement('span');
+  emojiSpan.style.cssText = 'font-size:20px;cursor:pointer;padding:4px';
+  const emojiList = ['📚','💧','🏃','🧘','✍️','🍎','💊','🛏️','🎵','🏋️','☕','🧠','🌿','⚡','🎯'];
+  emojiSpan.textContent = emojiList[Math.floor(Math.random()*emojiList.length)];
+  emojiSpan.onclick = function() {
+    let i = emojiList.indexOf(this.textContent);
+    this.textContent = emojiList[(i+1)%emojiList.length];
+  };
+  const input = document.createElement('input');
+  input.className = 'input-field';
+  input.placeholder = 'Nama tugas...';
+  input.style.flex = '1';
+  const delBtn = document.createElement('button');
+  delBtn.textContent = '×';
+  delBtn.style.cssText = 'width:36px;height:36px;border-radius:50%;background:var(--bg3);border:none;font-size:18px;cursor:pointer;flex-shrink:0;color:var(--text2)';
+  delBtn.onclick = () => div.remove();
+  div.appendChild(emojiSpan); div.appendChild(input); div.appendChild(delBtn);
+  container.appendChild(div);
+  input.focus();
+}
+
+function saveRoutine() {
+  const name = document.getElementById('routine-name-input').value.trim();
+  if (!name) { showToast('⚠️ Masukkan nama rutinitas!'); return; }
+  const tasks = [];
+  document.querySelectorAll('#task-list-edit > div').forEach(row => {
+    const inp = row.querySelector('input');
+    const emoji = row.querySelector('span') ? row.querySelector('span').textContent : '📌';
+    if (inp && inp.value.trim()) tasks.push({ id:'t_'+Date.now()+'_'+Math.random().toString(36).slice(2), emoji, name:inp.value.trim(), done:false });
+  });
+  if (!tasks.length) { showToast('⚠️ Tambahkan minimal 1 tugas!'); return; }
+  const routine = {
+    id: 'r_'+Date.now(),
+    name, emoji: selectedEmoji,
+    time: document.getElementById('routine-time-input').value || '07:00',
+    days: [...selectedDays].sort((a,b)=>a-b),
+    tasks, createdAt: Date.now(), completedCount: 0
+  };
+  state.routines.push(routine);
+  saveState();
+  closeModal('modal-add-routine');
+  renderHomeRoutines();
+  showToast('✅ Rutinitas "'+name+'" berhasil ditambahkan!');
+  gainXP(20);
+  zunoSay('Rutinitas baru dibuat! Ayo mulai! 🚀');
+  checkAchievements();
+}
+
+const DAY_LABELS_ID = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const DAY_LABELS_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+function renderHomeRoutines() {
+  const container = document.getElementById('routine-list');
+  if (!container) return;
+  const today = new Date().getDay();
+  const todayStr = new Date().toDateString();
+  let routines = state.routines.slice();
+  if (filterState === 'all') {
+    // show all, today's first
+  } else {
+    routines = routines.filter(r => {
+      const comp = state.completions[todayStr] || {};
+      const tcomp = comp[r.id] || {};
+      const isDone = r.tasks.length > 0 && r.tasks.every(t => tcomp[t.id]);
+      if (filterState === 'done') return isDone;
+      if (filterState === 'active') return !isDone;
+      return true;
+    });
+  }
+  if (currentView === 'time') routines = [...routines].sort((a,b) => a.time.localeCompare(b.time));
+  if (!routines.length) {
+    const emptyMsg = state.settings.lang === 'en'
+      ? {t:'No routines yet', d:'Tap the <strong>+</strong> button to add your first routine!'}
+      : {t:'Belum ada rutinitas', d:'Ketuk tombol <strong>+</strong> untuk menambah rutinitas pertamamu!'};
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">🌅</div><div class="empty-title">${emptyMsg.t}</div><div class="empty-desc">${emptyMsg.d}</div></div>`;
+    return;
+  }
+  container.innerHTML = routines.map(r => routineCardHTML(r, todayStr, today)).join('');
+}
+
+function routineCardHTML(r, todayStr, today) {
+  const comp = (state.completions[todayStr] || {})[r.id] || {};
+  const total = r.tasks.length || 1;
+  const done = r.tasks.filter(t => comp[t.id]).length;
+  const pct = total > 0 ? Math.round((done/total)*100) : 0;
+  const pctColor = pct >= 80 ? 'var(--green)' : pct >= 40 ? 'var(--orange)' : 'var(--red)';
+  const dayLabels = state.settings.lang === 'en' ? DAY_LABELS_EN : DAY_LABELS_ID;
+  const daysStr = (r.days||[]).map(d => dayLabels[d]).join('·');
+  const h24 = parseInt(r.time.split(':')[0]);
+  const ampm = h24 >= 12 ? 'PM' : 'AM';
+  const h12 = h24 % 12 || 12;
+  const min = r.time.split(':')[1];
+  const timeStr = `${ampm} ${h12}:${min}`;
+  const isToday = (r.days||[]).includes(today);
+  const cardOpacity = isToday ? '1' : '0.55';
+  const taskIcons = r.tasks.slice(0,3).map(t => `<div class="rc-task-icon" style="${comp[t.id]?'background:var(--accent);opacity:.8':''}">${t.emoji}</div>`).join('');
+  const moreCount = r.tasks.length > 3 ? r.tasks.length - 3 : 0;
+  return `<div class="routine-card" style="opacity:${cardOpacity}">
+    <div class="rc-header">
+      <div class="rc-time">⏰ ${timeStr} &nbsp; <span class="rc-days">📅 ${daysStr}</span></div>
+      <div class="rc-pct" style="color:${pctColor}">${pct}%</div>
+    </div>
+    <div class="rc-title">${r.emoji} ${r.name}</div>
+    <div class="rc-footer">
+      <div class="rc-tasks">${taskIcons}${moreCount ? `<div class="rc-more">+${moreCount}</div>` : ''}</div>
+      <div class="progress-bar-wrap" style="margin:0 12px"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+      <button class="rc-play" onclick="event.stopPropagation();runRoutine('${r.id}')" title="Mulai Rutinitas">
+        <svg viewBox="0 0 24 24" width="16" height="16"><polygon points="5,3 19,12 5,21" fill="white"/></svg>
+      </button>
+    </div>
+  </div>`;
+}
+
+function renderChecklists() {
+  const container = document.getElementById('checklist-list');
+  if (!container) return;
+  if (!state.checklists.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">✅</div><div class="empty-title">Belum ada checklist</div><div class="empty-desc">Tambahkan tugas harianmu!</div></div>`;
+    return;
+  }
+  container.innerHTML = state.checklists.map((item,i) => `
+    <div class="checklist-item">
+      <div class="cl-check${item.done?' done':''}" onclick="toggleChecklist(${i})">${item.done?'✓':''}</div>
+      <div class="cl-text${item.done?' done':''}" style="flex:1">${item.text}</div>
+      <button onclick="deleteChecklist(${i})" style="background:none;border:none;font-size:18px;color:var(--text3);cursor:pointer">×</button>
+    </div>`).join('');
+}
+
+function toggleChecklist(i) {
+  state.checklists[i].done = !state.checklists[i].done;
+  if (state.checklists[i].done) { gainXP(5); checkAchievements(); }
+  saveState();
+  renderChecklists();
+}
+
+function deleteChecklist(i) { state.checklists.splice(i,1); saveState(); renderChecklists(); }
+
+function addChecklistItem() {
+  const input = document.getElementById('cl-item-input');
+  const text = input.value.trim();
+  if (!text) { showToast('⚠️ Masukkan nama tugas!'); return; }
+  state.checklists.push({ text, done:false, createdAt:Date.now() });
+  saveState();
+  input.value = '';
+  closeModal('modal-add-checklist');
+  renderChecklists();
+  showToast('✅ Item ditambahkan!');
+}
+
+function runRoutine(id) {
+  const r = state.routines.find(x => x.id === id);
+  if (!r) return;
+  const todayStr = new Date().toDateString();
+  if (!state.completions[todayStr]) state.completions[todayStr] = {};
+  if (!state.completions[todayStr][id]) state.completions[todayStr][id] = {};
+  const comp = state.completions[todayStr][id];
+  const total = r.tasks.length;
+  const done = r.tasks.filter(t => comp[t.id]).length;
+  const pct = total > 0 ? Math.round((done/total)*100) : 0;
+  document.getElementById('run-routine-content').innerHTML = `
+    <div class="run-header">
+      <div style="font-size:28px;margin-bottom:4px">${r.emoji}</div>
+      <div class="run-title">${r.name}</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px">${done}/${total} tugas selesai</div>
+    </div>
+    <div style="text-align:center;padding:12px 0">
+      <div class="run-pct" style="color:${pct>=80?'var(--green)':pct>=40?'var(--orange)':'var(--red)'}">${pct}%</div>
+      <div class="progress-bar-wrap" style="margin:8px 0"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div id="run-tasks">
+      ${r.tasks.map(t => `<div class="run-task-row" onclick="completeTask('${id}','${t.id}',this)">
+        <div class="run-check${comp[t.id]?' done':''}">${comp[t.id]?'✓':''}</div>
+        <span style="font-size:20px">${t.emoji}</span>
+        <div class="run-task-name${comp[t.id]?' done':''}">${t.name}</div>
+      </div>`).join('')}
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeModal('modal-run-routine')">Tutup</button>
+      <button class="btn btn-primary" style="flex:2" onclick="finishRoutine('${id}')">🏁 Selesaikan!</button>
+    </div>`;
+  openModal('modal-run-routine');
+}
+
+function completeTask(routineId, taskId, row) {
+  const todayStr = new Date().toDateString();
+  if (!state.completions[todayStr]) state.completions[todayStr] = {};
+  if (!state.completions[todayStr][routineId]) state.completions[todayStr][routineId] = {};
+  const wasCompleted = state.completions[todayStr][routineId][taskId];
+  state.completions[todayStr][routineId][taskId] = !wasCompleted;
+  if (!wasCompleted) gainXP(10);
+  saveState();
+  const check = row.querySelector('.run-check');
+  const nameEl = row.querySelector('.run-task-name');
+  if (state.completions[todayStr][routineId][taskId]) { check.classList.add('done'); check.textContent = '✓'; nameEl.classList.add('done'); }
+  else { check.classList.remove('done'); check.textContent = ''; nameEl.classList.remove('done'); }
+  const r = state.routines.find(x => x.id === routineId);
+  if (!r) return;
+  const comp = state.completions[todayStr][routineId];
+  const total = r.tasks.length;
+  const done = r.tasks.filter(t => comp[t.id]).length;
+  const pct = total>0 ? Math.round((done/total)*100) : 0;
+  const pctEl = document.querySelector('.run-pct');
+  const fillEl = document.querySelector('#modal-run-routine .progress-bar-fill');
+  if (pctEl) { pctEl.textContent = pct+'%'; pctEl.style.color = pct>=80?'var(--green)':pct>=40?'var(--orange)':'var(--red)'; }
+  if (fillEl) fillEl.style.width = pct+'%';
+  renderHomeRoutines();
+}
+
+function finishRoutine(id) {
+  const r = state.routines.find(x => x.id === id);
+  if (!r) return;
+  const todayStr = new Date().toDateString();
+  if (!state.completions[todayStr]) state.completions[todayStr] = {};
+  if (!state.completions[todayStr][id]) state.completions[todayStr][id] = {};
+  r.tasks.forEach(t => { state.completions[todayStr][id][t.id] = true; });
+  r.completedCount = (r.completedCount||0) + 1;
+  updateStreak();
+  gainXP(50);
+  saveState();
+  closeModal('modal-run-routine');
+  renderHomeRoutines();
+  checkAchievements();
+  triggerCelebration();
+  showToast('🎉 Rutinitas "'+r.name+'" selesai! +50 XP');
+  zunoSay('WOW! Kamu hebat sekali! 🎊');
+}
+
+function gainXP(amount) {
+  state.xp += amount;
+  const prevLevel = state.level;
+  for (let i = LEVELS.length-1; i >= 0; i--) {
+    const floor = i > 0 ? LEVELS[i-1].xpNeeded : 0;
+    if (state.xp >= floor) { state.level = LEVELS[i].lvl; break; }
+  }
+  if (state.level > prevLevel) showLevelUp();
+  updateLevelUI();
+  saveState();
+}
+
+function showLevelUp() {
+  const lvl = LEVELS.find(l => l.lvl === state.level) || LEVELS[0];
+  document.getElementById('lu-emoji').textContent = lvl.emoji;
+  document.getElementById('lu-title').textContent = 'LEVEL NAIK! 🎉';
+  document.getElementById('lu-sub').textContent = `Sekarang kamu ${lvl.name} - Level ${lvl.lvl}!`;
+  document.getElementById('level-up-overlay').classList.add('show');
+  triggerCelebration();
+}
+
+function updateLevelUI() {
+  const lvl = LEVELS.find(l => l.lvl === state.level) || LEVELS[0];
+  const nextLvl = LEVELS.find(l => l.lvl === state.level+1);
+  const xpForThis = state.level > 1 ? LEVELS[state.level-2].xpNeeded : 0;
+  const xpNeeded = nextLvl ? nextLvl.xpNeeded : lvl.xpNeeded;
+  const progress = Math.min(100, ((state.xp - xpForThis) / Math.max(1,(xpNeeded - xpForThis))) * 100);
+  const badge = document.getElementById('profile-level-badge');
+  if (badge) badge.textContent = `${lvl.emoji} Level ${state.level}`;
+  const xpText = document.getElementById('profile-xp-text');
+  if (xpText) xpText.textContent = `${state.xp} / ${xpNeeded} XP`;
+  const xpBar = document.getElementById('profile-xp-bar');
+  if (xpBar) xpBar.style.width = progress + '%';
+}
+
+function updateStreak() {
+  const todayStr = new Date().toDateString();
+  const yest = new Date(); yest.setDate(yest.getDate()-1);
+  const yesterStr = yest.toDateString();
+  const todayComp = state.completions[todayStr] || {};
+  const hasTodayCompletion = Object.values(todayComp).some(taskMap => Object.values(taskMap).some(v=>v));
+  if (hasTodayCompletion) {
+    if (!state.lastStreakDate) { state.streak = 1; }
+    else if (state.lastStreakDate === yesterStr) { state.streak = (state.streak||0) + 1; }
+    else if (state.lastStreakDate !== todayStr) { state.streak = 1; }
+    state.lastStreakDate = todayStr;
+  }
+}
+</script>
+<script>
+function renderStats() {
+  const todayStr = new Date().toDateString();
+  const totalRoutines = state.routines.length;
+  const todayComp = state.completions[todayStr] || {};
+  let todayDone = 0;
+  state.routines.forEach(r => {
+    const comp = todayComp[r.id] || {};
+    if (r.tasks.length > 0 && r.tasks.every(t => comp[t.id])) todayDone++;
+  });
+  const totalJournals = state.journals.length;
+  const streakDays = state.streak || 0;
+  const grid = document.getElementById('stats-grid');
+  if (grid) grid.innerHTML = `
+    <div class="stat-card"><div class="stat-val" style="color:var(--green)">${todayDone}</div><div class="stat-lbl">Selesai Hari Ini</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--orange)">🔥${streakDays}</div><div class="stat-lbl">Hari Beruntun</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--blue)">${totalRoutines}</div><div class="stat-lbl">Total Rutinitas</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--purple)">${totalJournals}</div><div class="stat-lbl">Jurnal Ditulis</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--accent2)">${state.xp}</div><div class="stat-lbl">Total XP</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--pink)">Lv.${state.level}</div><div class="stat-lbl">Level Saat Ini</div></div>`;
+  renderWeeklyChart();
+  renderStreakCalendar();
+  renderUsage();
+  renderAchievements();
+}
+
+function renderWeeklyChart() {
+  const chart = document.getElementById('weekly-chart');
+  const days = document.getElementById('weekly-days');
+  if (!chart || !days) return;
+  const dl = state.settings.lang === 'en' ? DAY_LABELS_EN : DAY_LABELS_ID;
+  const today = new Date();
+  const vals = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today); d.setDate(d.getDate()-6+i);
+    const ds = d.toDateString();
+    const comp = state.completions[ds] || {};
+    let cnt = 0;
+    Object.values(comp).forEach(taskMap => { if (Object.values(taskMap).some(v=>v)) cnt++; });
+    vals.push(cnt);
+  }
+  const maxVal = Math.max(1, ...vals);
+  let barsHTML = '', daysHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today); d.setDate(d.getDate()-6+i);
+    const val = vals[i];
+    const h = maxVal > 0 ? Math.max(4, (val/maxVal)*90) : 4;
+    const isToday = i === 6;
+    barsHTML += `<div class="chart-bar${isToday?' today':val>0?' done':''}" style="height:${h}px" title="${val} selesai"></div>`;
+    daysHTML += `<div class="chart-day">${dl[d.getDay()]}</div>`;
+  }
+  chart.innerHTML = barsHTML;
+  days.innerHTML = daysHTML;
+}
+
+function renderStreakCalendar() {
+  const grid = document.getElementById('streak-grid');
+  const label = document.getElementById('streak-label');
+  if (!grid) return;
+  const today = new Date();
+  let html = '';
+  for (let i = 27; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate()-i);
+    const ds = d.toDateString();
+    const comp = state.completions[ds] || {};
+    const hasComp = Object.values(comp).some(taskMap => Object.values(taskMap).some(v=>v));
+    const isToday = i === 0;
+    html += `<div class="streak-dot${isToday?' today':hasComp?' done':''}" title="${ds}"></div>`;
+  }
+  grid.innerHTML = html;
+  if (label) label.textContent = `🔥 Streak: ${state.streak || 0} hari beruntun`;
+}
+
+function renderUsage() {
+  const todayMs = Date.now() - state.usageStart;
+  const totalMs = (state.totalUsageSessions || 0) + todayMs;
+  const fmt = ms => { const h = Math.floor(ms/3600000); const m = Math.floor((ms%3600000)/60000); return `${h}j ${m}m`; };
+  const el = document.getElementById('usage-display');
+  const total = document.getElementById('usage-total');
+  if (el) el.textContent = fmt(todayMs);
+  if (total) total.textContent = `Total keseluruhan: ${fmt(totalMs)}`;
+}
+
+const ACHIEVEMENTS_DEF = [
+  { id:'first_routine', name:'Langkah Pertama', desc:'Buat rutinitas pertamamu', emoji:'🎯', xp:25 },
+  { id:'first_done', name:'Selesai Pertama', desc:'Selesaikan rutinitas pertama', emoji:'✅', xp:50 },
+  { id:'streak_3', name:'Segitiga Api', desc:'3 hari beruntun', emoji:'🔥', xp:75 },
+  { id:'streak_7', name:'Api Seminggu', desc:'7 hari beruntun', emoji:'🌟', xp:150 },
+  { id:'streak_30', name:'Api Sebulan', desc:'30 hari beruntun', emoji:'💎', xp:500 },
+  { id:'xp_100', name:'Pejuang Pemula', desc:'Kumpulkan 100 XP', emoji:'⚡', xp:30 },
+  { id:'xp_500', name:'Pejuang Tangguh', desc:'Kumpulkan 500 XP', emoji:'🏆', xp:100 },
+  { id:'xp_1000', name:'Pejuang Elite', desc:'Kumpulkan 1000 XP', emoji:'👑', xp:200 },
+  { id:'routines_5', name:'Kolektor Rutinitas', desc:'Punya 5 rutinitas', emoji:'📋', xp:50 },
+  { id:'journal_1', name:'Penulis Pertama', desc:'Tulis jurnal pertama', emoji:'📝', xp:30 },
+  { id:'journal_7', name:'Penulis Setia', desc:'7 jurnal ditulis', emoji:'📖', xp:100 },
+  { id:'level_3', name:'Naik Kelas', desc:'Capai Level 3', emoji:'🌳', xp:75 },
+  { id:'level_5', name:'Profesional', desc:'Capai Level 5', emoji:'🔥', xp:200 },
+  { id:'complete_10', name:'Rajin Banget', desc:'10 rutinitas diselesaikan', emoji:'💪', xp:150 },
+  { id:'complete_50', name:'Mesin Rutinitas', desc:'50 rutinitas diselesaikan', emoji:'🤖', xp:500 }
+];
+
+function checkAchievements() {
+  let totalCompleted = 0;
+  Object.values(state.completions).forEach(day => {
+    Object.values(day).forEach(taskMap => { if (Object.values(taskMap).some(v=>v)) totalCompleted++; });
+  });
+  const unlocked = [];
+  const check = (id, cond) => { if (cond && !state.achievements[id]) { state.achievements[id] = Date.now(); unlocked.push(id); } };
+  check('first_routine', state.routines.length >= 1);
+  check('routines_5', state.routines.length >= 5);
+  check('journal_1', state.journals.length >= 1);
+  check('journal_7', state.journals.length >= 7);
+  check('streak_3', (state.streak||0) >= 3);
+  check('streak_7', (state.streak||0) >= 7);
+  check('streak_30', (state.streak||0) >= 30);
+  check('xp_100', state.xp >= 100);
+  check('xp_500', state.xp >= 500);
+  check('xp_1000', state.xp >= 1000);
+  check('level_3', state.level >= 3);
+  check('level_5', state.level >= 5);
+  check('complete_10', totalCompleted >= 10);
+  check('complete_50', totalCompleted >= 50);
+  check('first_done', totalCompleted >= 1);
+  if (unlocked.length > 0) {
+    const first = ACHIEVEMENTS_DEF.find(a => a.id === unlocked[0]);
+    if (first) { showToast(`🏆 Pencapaian baru: "${first.name}"! +${first.xp} XP`); gainXP(first.xp); }
+    saveState();
+  }
+}
+
+function renderAchievements() {
+  const list = document.getElementById('achievement-list');
+  if (!list) return;
+  list.innerHTML = ACHIEVEMENTS_DEF.map(a => {
+    const unlocked = !!state.achievements[a.id];
+    return `<div class="achievement-item" style="opacity:${unlocked?1:.4}">
+      <div class="ach-icon" style="background:${unlocked?'var(--accent)':'var(--bg2)'}">${a.emoji}</div>
+      <div style="flex:1"><div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div></div>
+      ${unlocked ? `<div class="ach-badge">+${a.xp} XP</div>` : '<div style="font-size:12px;color:var(--text3)">🔒</div>'}
+    </div>`;
+  }).join('');
+}
+</script>
+<script>
+const EVENTS_DATA = [
+  { id:'e1', title:'30 Hari Bangun Pagi', desc:'Bangun sebelum jam 6 pagi selama 30 hari berturut-turut dan ubah hidupmu!', emoji:'🌅', badge:'Populer', days:30, participants:1842, xp:500, category:'Pagi' },
+  { id:'e2', title:'Tantangan 21 Hari Meditasi', desc:'Meditasi minimal 10 menit setiap hari selama 21 hari untuk ketenangan pikiran.', emoji:'🧘', badge:'Baru', days:21, participants:976, xp:350, category:'Mindfulness' },
+  { id:'e3', title:'1000 Push-Up Challenge', desc:'Selesaikan 1000 push-up dalam 30 hari. Tidak harus sekaligus!', emoji:'💪', badge:'Viral', days:30, participants:2341, xp:400, category:'Olahraga' },
+  { id:'e4', title:'Baca 1 Buku Per Minggu', desc:'Tantang dirimu untuk membaca minimal 1 buku per minggu selama sebulan.', emoji:'📚', badge:'Pendidikan', days:28, participants:543, xp:300, category:'Belajar' },
+  { id:'e5', title:'No Sugar Week', desc:'Tidak mengonsumsi gula tambahan selama 7 hari. Rasakan perbedaannya!', emoji:'🍎', badge:'Sehat', days:7, participants:1205, xp:200, category:'Nutrisi' },
+  { id:'e6', title:'Digital Detox Weekend', desc:'Tidak menggunakan media sosial selama weekend penuh. Reconnect dengan dirimu!', emoji:'📵', badge:'Unik', days:2, participants:788, xp:150, category:'Lifestyle' },
+  { id:'e7', title:'Minum 2L Air Per Hari', desc:'Pastikan kamu minum minimal 2 liter air setiap hari selama 14 hari.', emoji:'💧', badge:'Sehat', days:14, participants:3102, xp:250, category:'Kesehatan' },
+  { id:'e8', title:'Journal 30 Hari', desc:'Tulis di jurnal setiap hari selama 30 hari. Refleksikan perjalananmu!', emoji:'📝', badge:'Populer', days:30, participants:921, xp:400, category:'Jurnal' },
+  { id:'e9', title:'Olahraga Pagi 10 Hari', desc:'Olahraga minimal 20 menit setiap pagi selama 10 hari berturut-turut.', emoji:'🏃', badge:'Aktif', days:10, participants:1567, xp:200, category:'Olahraga' },
+  { id:'e10', title:'Belajar Bahasa Baru', desc:'Belajar 10 kosakata bahasa baru setiap hari selama 30 hari.', emoji:'🌍', badge:'Edukatif', days:30, participants:445, xp:350, category:'Belajar' },
+  { id:'e11', title:'Tidur 8 Jam', desc:'Tidur dan bangun pada waktu yang konsisten selama 14 hari.', emoji:'🛏️', badge:'Prioritas', days:14, participants:2890, xp:300, category:'Kesehatan' },
+  { id:'e12', title:'Zero Waste Week', desc:'Kurangi sampah harianmu semaksimal mungkin selama 7 hari.', emoji:'🌱', badge:'Lingkungan', days:7, participants:334, xp:200, category:'Lingkungan' },
+  { id:'e13', title:'Gratitude Challenge', desc:'Tulis 3 hal yang kamu syukuri setiap hari selama 21 hari.', emoji:'🙏', badge:'Positif', days:21, participants:1123, xp:300, category:'Mindfulness' },
+  { id:'e14', title:'Stretch Setiap Pagi', desc:'Lakukan peregangan 10 menit setiap pagi selama 2 minggu.', emoji:'🤸', badge:'Fleksibel', days:14, participants:689, xp:200, category:'Olahraga' },
+  { id:'e15', title:'Masak Sendiri 7 Hari', desc:'Masak makananmu sendiri setiap hari selama seminggu. Hemat dan sehat!', emoji:'🍳', badge:'Mandiri', days:7, participants:456, xp:200, category:'Nutrisi' },
+  { id:'e16', title:'Berjalan Kaki 10.000 Langkah', desc:'Target 10.000 langkah setiap hari selama 14 hari.', emoji:'👣', badge:'Aktif', days:14, participants:2134, xp:300, category:'Olahraga' },
+  { id:'e17', title:'Belajar Coding 1 Jam', desc:'Belajar pemrograman minimal 1 jam per hari selama 30 hari.', emoji:'💻', badge:'Tech', days:30, participants:887, xp:450, category:'Belajar' },
+  { id:'e18', title:'Senyum Pagi Challenge', desc:'Mulai hari dengan senyuman dan afirmasi positif selama 14 hari.', emoji:'😊', badge:'Positif', days:14, participants:1789, xp:200, category:'Mindfulness' },
+  { id:'e19', title:'Skincare Routine 30 Hari', desc:'Konsisten menjalani skincare routine pagi dan malam selama 30 hari.', emoji:'✨', badge:'Kecantikan', days:30, participants:2567, xp:350, category:'Perawatan' },
+  { id:'e20', title:'Vitamin & Suplemen', desc:'Minum vitamin dan suplemen yang diperlukan setiap hari selama 30 hari.', emoji:'💊', badge:'Sehat', days:30, participants:1345, xp:300, category:'Kesehatan' },
+  { id:'e21', title:'Zero Screen 1 Jam Sebelum Tidur', desc:'Tidak menggunakan layar apapun 1 jam sebelum tidur selama 14 hari.', emoji:'🌙', badge:'Tidur', days:14, participants:998, xp:250, category:'Tidur' },
+  { id:'e22', title:'Bersyukur Di Pagi Hari', desc:'Tulis 5 hal yang kamu syukuri setiap pagi selama 7 hari.', emoji:'🌄', badge:'Syukur', days:7, participants:672, xp:150, category:'Mindfulness' }
+];
+
+function renderEvents() {
+  const list = document.getElementById('events-list');
+  if (!list) return;
+  list.innerHTML = EVENTS_DATA.map(ev => {
+    const joined = state.joinedEvents.includes(ev.id);
+    return `<div class="event-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px 0">
+        <div style="font-size:32px">${ev.emoji}</div>
+        <div class="event-badge">${ev.badge}</div>
+      </div>
+      <div style="padding:6px 16px 0">
+        <div class="event-title">${ev.title}</div>
+        <div class="event-desc">${ev.desc}</div>
+        <div class="event-meta">
+          <span>⏱️ ${ev.days} hari</span><span>⚡ +${ev.xp} XP</span><span>🏷️ ${ev.category}</span>
+        </div>
+      </div>
+      <div class="event-footer">
+        <div class="event-participants">👥 ${(ev.participants + (joined?1:0)).toLocaleString()} peserta</div>
+        <button class="event-join-btn${joined?' joined':''}" onclick="joinEvent('${ev.id}',this)">${joined ? '✅ Bergabung' : 'Ikut Event!'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function joinEvent(id, btn) {
+  if (state.joinedEvents.includes(id)) return;
+  state.joinedEvents.push(id);
+  const ev = EVENTS_DATA.find(e => e.id === id);
+  gainXP(ev ? Math.round(ev.xp * 0.1) : 10);
+  saveState();
+  btn.classList.add('joined');
+  btn.textContent = '✅ Bergabung';
+  showToast(`🎉 Berhasil ikut event "${ev ? ev.title : ''}"`);
+  checkAchievements();
+}
+
+const SEED_POSTS = [
+  { avatar:'🧑‍💼', author:'Rizal S.', time:'2j lalu', content:'Hari ke-15 streak meditasi! Sudah mulai terasa bedanya, tidur lebih nyenyak dan pikiran lebih jernih. Siapa yang sudah coba meditasi pagi?', tags:['#Meditasi','#Mindfulness'], likes:48, liked:false },
+  { avatar:'👩‍🎓', author:'Sinta A.', time:'4j lalu', content:'Berhasil menyelesaikan rutinitas pagi selama seminggu! Bangun jam 5, olahraga, sarapan sehat, dan baca buku. Perubahan besar dimulai dari langkah kecil ✨', tags:['#PagiProduktif','#Belajar'], likes:72, liked:false },
+  { avatar:'🧑‍💻', author:'Dian P.', time:'6j lalu', content:'Day 30 coding challenge done! 30 hari berturut-turut belajar programming. Dari tidak tahu apa-apa sampai bisa bikin website sendiri. Terima kasih komunitas ini!', tags:['#Belajar','#Produktif'], likes:134, liked:false },
+  { avatar:'🏃', author:'Adi R.', time:'8j lalu', content:'5K pertamaku hari ini! 3 bulan lalu saya tidak bisa lari 1km, sekarang bisa 5km. Rutinitas lari pagi benar-benar mengubah hidup saya!', tags:['#OlahragaHarian','#PagiProduktif'], likes:89, liked:false },
+  { avatar:'🧘', author:'Maya L.', time:'1h lalu', content:'Manfaat minum air 2L per hari yang saya rasakan setelah 2 minggu: kulit lebih glowing, lebih jarang sakit kepala, dan energi sepanjang hari lebih stabil!', tags:['#Nutrisi','#SelfCare'], likes:56, liked:false },
+  { avatar:'📚', author:'Budi K.', time:'3h lalu', content:'Buku ke-4 bulan ini selesai! Membaca 30 menit setiap hari sebelum tidur, dan sekarang saya sudah baca lebih dari yang saya baca dalam setahun penuh!', tags:['#Belajar'], likes:41, liked:false }
+];
+
+const COMMUNITY_GROUPS = [
+  { icon:'🌅', name:'Early Risers Club', members:4521, desc:'Komunitas pecinta pagi hari', color:'#FFD60A' },
+  { icon:'💪', name:'Fitness Warriors', members:8932, desc:'Olahraga dan gaya hidup sehat', color:'#ef4444' },
+  { icon:'📚', name:'Book & Learn', members:3210, desc:'Baca buku dan belajar setiap hari', color:'#3b82f6' },
+  { icon:'🧘', name:'Mindfulness Hub', members:2876, desc:'Meditasi dan kesehatan mental', color:'#8b5cf6' },
+  { icon:'🍎', name:'Healthy Eaters', members:5643, desc:'Nutrisi dan gaya hidup sehat', color:'#10b981' },
+  { icon:'💻', name:'Dev Grind', members:1987, desc:'Belajar coding setiap hari', color:'#1a1a2e' },
+  { icon:'✍️', name:'Journal Writers', members:1234, desc:'Tulis dan refleksikan hidupmu', color:'#ec4899' },
+  { icon:'🌙', name:'Night Owls Productive', members:2109, desc:'Produktif di malam hari', color:'#4f46e5' }
+];
+
+function switchCommTab(tab, btn) {
+  currentCommTab = tab;
+  document.querySelectorAll('.comm-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['feed','groups','leaderboard'].forEach(t => { const el = document.getElementById('comm-'+t); if (el) el.style.display = t === tab ? '' : 'none'; });
+  if (tab === 'feed') renderFeed();
+  if (tab === 'groups') renderGroups();
+  if (tab === 'leaderboard') renderLeaderboard();
+}
+
+function renderCommunity() { renderFeed(); }
+
+function renderFeed() {
+  const container = document.getElementById('comm-feed');
+  if (!container) return;
+  const allPosts = [...[...localPosts].reverse(), ...SEED_POSTS];
+  container.innerHTML = allPosts.map((p,i) => `
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar">${p.avatar}</div>
+        <div><div class="post-author">${p.author}</div><div class="post-time">${p.time}</div></div>
+      </div>
+      <div class="post-content">${p.content}</div>
+      <div class="post-tags">${(p.tags||[]).map(t=>`<span class="post-tag">${t}</span>`).join('')}</div>
+      <div class="post-footer">
+        <button class="post-action${p.liked?' liked':''}" onclick="likePost(${i},this)">${p.liked?'❤️':'🤍'} ${p.likes||0}</button>
+        <button class="post-action">💬 Komentar</button>
+        <button class="post-action">🔗 Bagikan</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderGroups() {
+  const container = document.getElementById('comm-groups');
+  if (!container) return;
+  container.innerHTML = COMMUNITY_GROUPS.map(g => `
+    <div class="group-card" onclick="showToast('👥 Bergabung dengan ${g.name}!')">
+      <div class="group-icon" style="background:${g.color}20;color:${g.color}">${g.icon}</div>
+      <div style="flex:1"><div class="group-name">${g.name}</div><div class="group-members">👥 ${g.members.toLocaleString()} anggota • ${g.desc}</div></div>
+      <div style="color:var(--text3);font-size:20px">›</div>
+    </div>`).join('');
+}
+
+function renderLeaderboard() {
+  const container = document.getElementById('comm-leaderboard');
+  if (!container) return;
+  const leaders = [
+    {name:'Rizal S.',xp:4521,streak:45},{name:'Sinta A.',xp:3987,streak:38},{name:'Dian P.',xp:3210,streak:30},
+    {name:'Maya L.',xp:2876,streak:22},{name:'Adi R.',xp:2543,streak:18},{name:'Budi K.',xp:2109,streak:15},
+    {name:state.profile.name,xp:state.xp,streak:state.streak||0}
+  ].sort((a,b)=>b.xp-a.xp);
+  container.innerHTML = leaders.map((l,i) => `
+    <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--bg3)">
+      <div style="font-size:22px;width:32px;text-align:center">${['🥇','🥈','🥉'][i]||`${i+1}`}</div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:800${l.name===state.profile.name?';color:var(--accent2)':''}">${l.name}${l.name===state.profile.name?' (Kamu)':''}</div>
+        <div style="font-size:12px;color:var(--text2)">🔥 ${l.streak} hari streak</div>
+      </div>
+      <div style="font-size:14px;font-weight:800;color:var(--accent2)">⚡ ${l.xp.toLocaleString()} XP</div>
+    </div>`).join('');
+}
+
+function likePost(idx, btn) {
+  const allPosts = [...[...localPosts].reverse(), ...SEED_POSTS];
+  const post = allPosts[idx];
+  if (!post) return;
+  post.liked = !post.liked;
+  post.likes = (post.likes||0) + (post.liked ? 1 : -1);
+  if (idx < localPosts.length) {
+    const realIdx = localPosts.length - 1 - idx;
+    localPosts[realIdx] = post;
+  } else {
+    SEED_POSTS[idx - localPosts.length] = post;
+  }
+  btn.classList.toggle('liked', post.liked);
+  btn.textContent = `${post.liked?'❤️':'🤍'} ${post.likes}`;
+}
+
+function sharePost() {
+  const content = document.getElementById('post-content-input').value.trim();
+  if (!content) { showToast('⚠️ Tuliskan ceritamu dulu!'); return; }
+  const tags = [];
+  document.querySelectorAll('#post-tags .chip.active').forEach(c => tags.push(c.textContent));
+  localPosts.push({ avatar: state.profile.avatar || '😊', author: state.profile.name || 'Kamu', time: 'Baru saja', content, tags, likes: 0, liked: false });
+  closeModal('modal-share-post');
+  document.getElementById('post-content-input').value = '';
+  showToast('🚀 Berhasil dibagikan!');
+  gainXP(15);
+  if (currentCommTab === 'feed') renderFeed();
+}
+</script>
+<script>
+function selectMood(btn, mood) {
+  selectedMood = mood;
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function setJournalRating(r) {
+  journalRating = r;
+  document.querySelectorAll('#journal-stars .star').forEach((s,i) => s.classList.toggle('lit', i < r));
+}
+
+function saveJournal() {
+  const title = document.getElementById('journal-title-input').value.trim();
+  const content = document.getElementById('journal-content-input').value.trim();
+  if (!content) { showToast('⚠️ Isi jurnal tidak boleh kosong!'); return; }
+  state.journals.unshift({
+    id: 'j_'+Date.now(), mood: selectedMood,
+    title: title || ('Catatan ' + new Date().toLocaleDateString('id-ID')),
+    content, rating: journalRating, createdAt: Date.now(), date: new Date().toDateString()
+  });
+  saveState();
+  closeModal('modal-add-journal');
+  renderJournal();
+  showToast('📝 Jurnal disimpan!');
+  gainXP(20);
+  checkAchievements();
+  zunoSay('Bagus! Menulis jurnal itu keren! ✍️');
+}
+
+function renderJournal() {
+  const list = document.getElementById('journal-list');
+  if (!list) return;
+  if (!state.journals.length) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">📝</div><div class="empty-title">Belum ada jurnal</div><div class="empty-desc">Mulai tulis cerita harianmu!</div></div>`;
+    return;
+  }
+  list.innerHTML = state.journals.map((j,i) => `
+    <div class="journal-item">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px">
+        <div>
+          <div class="journal-date">${new Date(j.createdAt).toLocaleDateString(state.settings.lang==='en'?'en-US':'id-ID',{day:'numeric',month:'long',year:'numeric'})}</div>
+          <div class="journal-title">${j.mood} ${j.title}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <span style="font-size:12px;color:var(--accent)">${'⭐'.repeat(j.rating||3)}</span>
+          <button onclick="deleteJournal(${i})" style="background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer;padding:4px">×</button>
+        </div>
+      </div>
+      <div class="journal-content">${j.content}</div>
+    </div>`).join('');
+}
+
+function deleteJournal(i) {
+  if (!confirm('Hapus jurnal ini?')) return;
+  state.journals.splice(i,1);
+  saveState();
+  renderJournal();
+  showToast('🗑️ Jurnal dihapus');
+}
+
+function renderProfile() {
+  const nameEl = document.getElementById('profile-name-display');
+  const bioEl = document.getElementById('profile-bio-display');
+  const avatarEl = document.getElementById('profile-avatar-big');
+  if (nameEl) nameEl.textContent = state.profile.name || 'Pengguna HabitFlow';
+  if (bioEl) bioEl.textContent = state.profile.bio || 'Membangun kebiasaan baik ✨';
+  if (avatarEl) avatarEl.textContent = state.profile.avatar || '😊';
+  updateLevelUI();
+}
+
+function saveProfile() {
+  const n = document.getElementById('edit-name-input').value.trim();
+  const b = document.getElementById('edit-bio-input').value.trim();
+  if (n) state.profile.name = n;
+  if (b) state.profile.bio = b;
+  state.profile.avatar = selectedAvatar;
+  saveState();
+  closeModal('modal-edit-profile');
+  renderProfile();
+  showToast('✅ Profil disimpan!');
+}
+
+function selectAvatar(el, emoji) {
+  selectedAvatar = emoji;
+  document.querySelectorAll('#avatar-picker span').forEach(s => s.style.background = '');
+  el.style.background = 'var(--accent)';
+}
+
+function saveAccount() {
+  const n = document.getElementById('account-name-input').value.trim();
+  const e = document.getElementById('account-email-input').value.trim();
+  if (n) state.profile.name = n;
+  if (e) state.profile.email = e;
+  saveState();
+  closeModal('modal-account');
+  renderProfile();
+  showToast('✅ Akun disimpan!');
+}
+
+function exportData() {
+  const data = JSON.stringify(state, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'habitflow-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📤 Data berhasil diekspor!');
+}
+
+function importData() { document.getElementById('import-file-input').click(); }
+
+function processImport(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const imported = JSON.parse(ev.target.result);
+      if (imported.routines !== undefined) {
+        state = { ...state, ...imported, usageStart: Date.now() };
+        saveState();
+        renderProfile();
+        renderHomeRoutines();
+        showToast('📥 Data berhasil diimpor!');
+      } else { showToast('⚠️ Format file tidak valid!'); }
+    } catch(err) { showToast('⚠️ File tidak bisa dibaca!'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function confirmReset() {
+  if (!confirm('Reset semua data? Aksi ini tidak dapat dibatalkan!')) return;
+  localStorage.removeItem('habitflow_v2');
+  location.reload();
+}
+
+function toggleSetting(el, key) {
+  el.classList.toggle('on');
+  if (state.settings[key] !== undefined) { state.settings[key] = el.classList.contains('on'); saveState(); }
+}
+
+function setThemeMode(mode) {
+  state.settings.dark = mode === 'dark';
+  document.body.classList.toggle('dark', mode === 'dark');
+  saveState();
+  showToast(mode === 'dark' ? '🌙 Mode Gelap diaktifkan!' : '☀️ Mode Terang diaktifkan!');
+}
+
+function setThemeColor(color, el) {
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+  ['yellow','purple','green','blue','rose','orange','teal'].forEach(c => document.body.classList.remove('theme-'+c));
+  if (color !== 'yellow') document.body.classList.add('theme-'+color);
+  state.settings.themeColor = color;
+  saveState();
+  showToast('🎨 Warna aksen diubah!');
+}
+
+function setFont(font) {
+  ['poppins','inter'].forEach(f => document.body.classList.remove('font-'+f));
+  document.body.classList.add('font-'+font);
+  state.settings.font = font;
+  saveState();
+  showToast('🔤 Font diubah ke '+font+'!');
+}
+
+function setBg(type, el) {
+  ['default','warm','cool','mint'].forEach(b => document.body.classList.remove('bg-'+b));
+  if (type !== 'default') document.body.classList.add('bg-'+type);
+  state.settings.bg = type;
+  saveState();
+  showToast('🖼️ Latar belakang diubah!');
+}
+
+function setLanguage(lang) {
+  state.settings.lang = lang;
+  saveState();
+  const idRow = document.getElementById('lang-id-row');
+  const enRow = document.getElementById('lang-en-row');
+  const idCheck = document.getElementById('lang-id-check');
+  const enCheck = document.getElementById('lang-en-check');
+  const descEl = document.getElementById('lang-setting-desc');
+  if (lang === 'id') {
+    if (idRow) idRow.style.background = 'var(--accent)';
+    if (enRow) enRow.style.background = 'var(--bg2)';
+    if (idCheck) idCheck.style.opacity = '1';
+    if (enCheck) enCheck.style.opacity = '0';
+    if (descEl) descEl.textContent = 'Bahasa Indonesia';
+  } else {
+    if (idRow) idRow.style.background = 'var(--bg2)';
+    if (enRow) enRow.style.background = 'var(--accent)';
+    if (idCheck) idCheck.style.opacity = '0';
+    if (enCheck) enCheck.style.opacity = '1';
+    if (descEl) descEl.textContent = 'English';
+  }
+  updateGreeting();
+  closeModal('modal-language');
+  showToast(lang === 'id' ? '🇮🇩 Bahasa diubah ke Indonesia!' : '🇬🇧 Language changed to English!');
+}
+
+async function requestNotifPerm() {
+  if (!('Notification' in window)) { showToast('⚠️ Browser tidak mendukung notifikasi'); return; }
+  const perm = await Notification.requestPermission();
+  if (perm === 'granted') {
+    showToast('🔔 Notifikasi diaktifkan!');
+    new Notification('HabitFlow ✨', { body: 'Notifikasi aktif! Kami akan mengingatkanmu.', icon: 'icon-192.png' });
+    scheduleNightReminder();
+  } else { showToast('⚠️ Izin notifikasi ditolak'); }
+}
+
+function scheduleNightReminder() {
+  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  const now = new Date();
+  const t = new Date(); t.setHours(21,0,0,0);
+  if (t <= now) t.setDate(t.getDate()+1);
+  setTimeout(() => { new Notification('HabitFlow 🌙', { body: 'Sudah selesaikan rutinitas hari ini? ✨', icon: 'icon-192.png' }); }, t - now);
+}
+</script>
+<script>
+const CHARACTERS = [
+  { id:'zuno', name:'Zuno', desc:'Si bintang energik', color:'#FFD60A', svgContent:`
+    <circle cx="40" cy="30" r="22" fill="#FFD60A"/>
+    <circle cx="33" cy="26" r="4" fill="#1a1a2e"/><circle cx="47" cy="26" r="4" fill="#1a1a2e"/>
+    <circle cx="34" cy="25" r="1.5" fill="white"/><circle cx="48" cy="25" r="1.5" fill="white"/>
+    <path d="M33 37 Q40 43 47 37" stroke="#1a1a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="40" cy="56" rx="14" ry="16" fill="#FFD60A"/>
+    <rect x="26" y="56" width="8" height="14" rx="4" fill="#FFD60A"/><rect x="46" y="56" width="8" height="14" rx="4" fill="#FFD60A"/>
+    <rect x="32" y="68" width="8" height="10" rx="4" fill="#FFD60A"/><rect x="40" y="68" width="8" height="10" rx="4" fill="#FFD60A"/>
+    <path d="M30 12 L35 4 L38 14" fill="#FFD60A"/><path d="M50 12 L45 4 L42 14" fill="#FFD60A"/>` },
+  { id:'nova', name:'Nova', desc:'Si penjelajah biru', color:'#3b82f6', svgContent:`
+    <circle cx="40" cy="30" r="22" fill="#3b82f6"/>
+    <circle cx="33" cy="26" r="4" fill="white"/><circle cx="47" cy="26" r="4" fill="white"/>
+    <circle cx="34" cy="25" r="2" fill="#1a1a2e"/><circle cx="48" cy="25" r="2" fill="#1a1a2e"/>
+    <path d="M34 37 Q40 44 46 37" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="40" cy="56" rx="14" ry="16" fill="#3b82f6"/>
+    <rect x="26" y="56" width="8" height="14" rx="4" fill="#3b82f6"/><rect x="46" y="56" width="8" height="14" rx="4" fill="#3b82f6"/>
+    <rect x="32" y="68" width="8" height="10" rx="4" fill="#3b82f6"/><rect x="40" y="68" width="8" height="10" rx="4" fill="#3b82f6"/>
+    <circle cx="40" cy="8" r="6" fill="#60a5fa"/>` },
+  { id:'ember', name:'Ember', desc:'Si pejuang merah', color:'#ef4444', svgContent:`
+    <circle cx="40" cy="30" r="22" fill="#ef4444"/>
+    <circle cx="33" cy="26" r="4" fill="#1a1a2e"/><circle cx="47" cy="26" r="4" fill="#1a1a2e"/>
+    <circle cx="34.5" cy="24.5" r="1.5" fill="white"/><circle cx="48.5" cy="24.5" r="1.5" fill="white"/>
+    <path d="M33 36 Q40 42 47 36" stroke="#1a1a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="40" cy="56" rx="14" ry="16" fill="#ef4444"/>
+    <rect x="26" y="56" width="8" height="14" rx="4" fill="#ef4444"/><rect x="46" y="56" width="8" height="14" rx="4" fill="#ef4444"/>
+    <rect x="32" y="68" width="8" height="10" rx="4" fill="#ef4444"/><rect x="40" y="68" width="8" height="10" rx="4" fill="#ef4444"/>
+    <path d="M28 10 Q35 4 40 8 Q45 4 52 10 Q46 6 40 12 Q34 6 28 10Z" fill="#f97316"/>` },
+  { id:'sage', name:'Sage', desc:'Si bijak hijau', color:'#10b981', svgContent:`
+    <circle cx="40" cy="30" r="22" fill="#10b981"/>
+    <circle cx="33" cy="26" r="4.5" fill="white"/><circle cx="47" cy="26" r="4.5" fill="white"/>
+    <circle cx="34" cy="26" r="2" fill="#064e3b"/><circle cx="48" cy="26" r="2" fill="#064e3b"/>
+    <path d="M34 38 Q40 45 46 38" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="40" cy="56" rx="14" ry="16" fill="#10b981"/>
+    <rect x="26" y="56" width="8" height="14" rx="4" fill="#10b981"/><rect x="46" y="56" width="8" height="14" rx="4" fill="#10b981"/>
+    <rect x="32" y="68" width="8" height="10" rx="4" fill="#10b981"/><rect x="40" y="68" width="8" height="10" rx="4" fill="#10b981"/>
+    <ellipse cx="40" cy="10" rx="8" ry="5" fill="#059669"/><circle cx="34" cy="7" r="3" fill="#059669"/><circle cx="46" cy="7" r="3" fill="#059669"/>` }
+];
+
+const CHAR_MESSAGES = {
+  zuno: ['Yuk mulai rutinitas! 🚀', 'Kamu bisa! Aku percaya! ⭐', 'Luar biasa! Terus semangat! 💥', 'Hei, sudah minum air hari ini? 💧', 'Jangan lupa istirahat ya! 😊'],
+  nova: ['Mari jelajahi potensimu! 🌟', 'Setiap langkah kecil itu penting!', 'Belajar itu seru kan? 📚', 'Kamu makin keren setiap harinya! ✨', 'Jaga kesehatan ya! 💙'],
+  ember: ['BAKAR SEMANGATMU! 🔥', 'Pantang menyerah! 💪', 'Kamu lebih kuat dari yang kamu kira!', 'Push your limits! ⚡', 'Today is your day! 🏆'],
+  sage: ['Konsistensi adalah kunci... 🍃', 'Pelan tapi pasti! Terus melangkah.', 'Keseimbangan dalam hidup itu penting.', 'Refleksikan harianmu dengan jurnal 📝', 'Istirahat juga bagian dari sukses 😌']
+};
+
+function renderCharacters() {
+  const grid = document.getElementById('character-grid');
+  if (!grid) return;
+  grid.innerHTML = CHARACTERS.map(c => `
+    <div class="char-card${state.settings.character === c.id ? ' selected' : ''}" onclick="selectCharacter('${c.id}')">
+      <div style="width:80px;height:80px;margin:0 auto 8px">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" width="80" height="80">${c.svgContent}</svg>
+      </div>
+      <div class="char-name">${c.name}</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:2px">${c.desc}</div>
+    </div>`).join('');
+}
+
+function selectCharacter(id) {
+  state.settings.character = id;
+  saveState();
+  renderZuno();
+  renderCharacters();
+  closeModal('modal-character');
+  const char = CHARACTERS.find(c => c.id === id);
+  showToast(`🦸 Karakter diubah ke ${char ? char.name : id}!`);
+  if (char) zunoSay('Halo! Aku '+char.name+'! 👋');
+}
+
+function renderZuno() {
+  const svg = document.getElementById('zuno-svg');
+  if (!svg) return;
+  const char = CHARACTERS.find(c => c.id === state.settings.character) || CHARACTERS[0];
+  svg.innerHTML = char.svgContent;
+}
+
+let zunoBubbleTimer = null;
+function zunoSay(msg) {
+  const bubble = document.getElementById('zuno-bubble');
+  if (!bubble) return;
+  bubble.textContent = msg;
+  bubble.classList.add('show');
+  if (zunoBubbleTimer) clearTimeout(zunoBubbleTimer);
+  zunoBubbleTimer = setTimeout(() => bubble.classList.remove('show'), 4000);
+}
+
+function zunoToggle() {
+  const char = CHARACTERS.find(c => c.id === state.settings.character) || CHARACTERS[0];
+  const msgs = CHAR_MESSAGES[char.id] || CHAR_MESSAGES.zuno;
+  zunoSay(msgs[Math.floor(Math.random()*msgs.length)]);
+}
+
+function initDraggable() {
+  const el = document.getElementById('zuno-wrap');
+  if (!el) return;
+  let startX, startY, origLeft, origBottom, isDragging = false, moved = false;
+  const startDrag = (cx, cy) => {
+    isDragging = true; moved = false; startX = cx; startY = cy;
+    const rect = el.getBoundingClientRect();
+    origLeft = rect.left; origBottom = window.innerHeight - rect.bottom;
+    el.style.transition = 'none';
+  };
+  const moveDrag = (cx, cy) => {
+    if (!isDragging) return;
+    const dx = cx - startX, dy = cy - startY;
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+    let newLeft = Math.max(0, Math.min(window.innerWidth - 80, origLeft + dx));
+    let newBottom = Math.max(80, Math.min(window.innerHeight - 80, origBottom - dy));
+    el.style.left = newLeft + 'px'; el.style.right = 'auto'; el.style.bottom = newBottom + 'px';
+  };
+  const endDrag = () => { isDragging = false; el.style.transition = ''; };
+  el.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+  el.addEventListener('touchstart', e => { const t = e.touches[0]; startDrag(t.clientX, t.clientY); }, {passive:true});
+  window.addEventListener('mousemove', e => { if(isDragging) moveDrag(e.clientX, e.clientY); });
+  window.addEventListener('touchmove', e => { if(isDragging) { const t=e.touches[0]; moveDrag(t.clientX, t.clientY); } }, {passive:true});
+  window.addEventListener('mouseup', endDrag);
+  window.addEventListener('touchend', endDrag);
+}
+</script>
+<script>
+const TEMPLATES = [
+  { emoji:'🦇', name:'Rutinitas Batman', color:'#1a1a2e', desc:'Disiplin seorang Ksatria Kegelapan', tasks:[
+    {emoji:'🏋️',name:'Latihan fisik intensif 2 jam'},{emoji:'🥋',name:'Latihan bela diri 1 jam'},
+    {emoji:'📰',name:'Baca laporan kriminal kota'},{emoji:'🧪',name:'Riset teknologi terbaru'},
+    {emoji:'🧠',name:'Latihan mentalitas fokus'},{emoji:'🌃',name:'Patroli malam kota Gotham'},
+    {emoji:'🍎',name:'Diet protein tinggi'},{emoji:'🛁',name:'Perawatan tubuh & istirahat'}]},
+  { emoji:'🕷️', name:'Rutinitas Spider-Man', color:'#dc2626', desc:'Kekuatan besar, tanggung jawab besar', tasks:[
+    {emoji:'🕷️',name:'Latihan parkour & akrobatik'},{emoji:'📚',name:'Belajar ilmu pengetahuan'},
+    {emoji:'📸',name:'Kerja paruh waktu fotografi'},{emoji:'🌆',name:'Patroli sore kota'},
+    {emoji:'🧬',name:'Riset & pengembangan jaring'},{emoji:'🥪',name:'Makan siang dengan bibi May'},
+    {emoji:'💪',name:'Olahraga kekuatan inti'},{emoji:'🎓',name:'Selesaikan tugas sekolah'}]},
+  { emoji:'🦁', name:'Rutinitas Simba', color:'#f59e0b', desc:'Jadilah raja atas hidupmu sendiri', tasks:[
+    {emoji:'🌅',name:'Bangun saat matahari terbit'},{emoji:'🏃',name:'Lari pagi di alam terbuka'},
+    {emoji:'🍖',name:'Sarapan bergizi tinggi'},{emoji:'👑',name:'Pelajari kepemimpinan & strategi'},
+    {emoji:'🧘',name:'Meditasi keberanian'},{emoji:'🤝',name:'Jaga hubungan keluarga & sahabat'},
+    {emoji:'🌙',name:'Refleksi harian sebelum tidur'}]},
+  { emoji:'🥋', name:'Rutinitas Naruto Uzumaki', color:'#f97316', desc:'Jalan ninja yang tak kenal menyerah', tasks:[
+    {emoji:'🏋️',name:'Latihan taijutsu 500 repetisi'},{emoji:'🍜',name:'Sarapan Ramen Naruto'},
+    {emoji:'🎯',name:'Latihan ninjutsu & chakra'},{emoji:'📖',name:'Baca jurus baru dari gulungan'},
+    {emoji:'🤝',name:'Latihan tim dengan sesama ninja'},{emoji:'💪',name:'Push-up 1000x ala Rock Lee'},
+    {emoji:'🌟',name:'Meditasi Sage Mode'},{emoji:'🍥',name:'Makan malam & tidur cukup'}]},
+  { emoji:'⚔️', name:'Rutinitas Zoro', color:'#16a34a', desc:'Latihan tanpa henti demi mimpi terbesar', tasks:[
+    {emoji:'⚔️',name:'Latihan pedang 3 jam'},{emoji:'💪',name:'Angkat beban ekstrem'},
+    {emoji:'🤸',name:'Latihan fleksibilitas & keseimbangan'},{emoji:'🥩',name:'Diet protein tinggi'},
+    {emoji:'😴',name:'Tidur siang untuk pemulihan'},{emoji:'🎯',name:'Latihan fokus & konsentrasi'},
+    {emoji:'🌊',name:'Latihan pernapasan bawah tekanan'}]},
+  { emoji:'💫', name:'Rutinitas Goku', color:'#3b82f6', desc:'Terus latihan melampaui batas', tasks:[
+    {emoji:'🥊',name:'Latihan bertarung & teknik'},{emoji:'🍱',name:'Makan banyak untuk energi'},
+    {emoji:'🧘',name:'Meditasi & kontrol Ki'},{emoji:'🚀',name:'Latihan gravitasi tinggi'},
+    {emoji:'👨‍👩‍👦',name:'Waktu bersama keluarga'},{emoji:'💤',name:'Tidur & pemulihan total'},
+    {emoji:'⚡',name:'Latihan transformasi kekuatan'}]},
+  { emoji:'🤖', name:'Rutinitas Iron Man', color:'#dc2626', desc:'Jenius, miliarder, filantropis', tasks:[
+    {emoji:'💻',name:'Review & update sistem baju besi'},{emoji:'☕',name:'Kopi hitam & sarapan cepat'},
+    {emoji:'🧪',name:'Riset & pengembangan teknologi'},{emoji:'💼',name:'Meeting bisnis Stark Industries'},
+    {emoji:'🏋️',name:'Latihan fisik 45 menit'},{emoji:'🤖',name:'Latihan penerbangan baju besi'},
+    {emoji:'🌏',name:'Rapat strategi Avengers'},{emoji:'💡',name:'Inovasi sebelum tidur'}]},
+  { emoji:'🔱', name:'Rutinitas Aquaman', color:'#0891b2', desc:'Raja Atlantis yang kuat', tasks:[
+    {emoji:'🏊',name:'Renang 2 km di lautan'},{emoji:'🐟',name:'Komunikasi dengan makhluk laut'},
+    {emoji:'⚔️',name:'Latihan pertempuran bawah air'},{emoji:'🌊',name:'Kontrol gelombang & arus'},
+    {emoji:'👑',name:'Tugas kerajaan Atlantis'},{emoji:'🏋️',name:'Latihan kekuatan fisik daratan'}]},
+  { emoji:'🌙', name:'Rutinitas Black Panther', color:'#7c3aed', desc:'Raja Wakanda yang bijaksana', tasks:[
+    {emoji:'🤸',name:'Latihan akrobatik & bela diri'},{emoji:'🌿',name:'Meditasi & koneksi leluhur'},
+    {emoji:'💎',name:'Monitoring tambang Vibranium'},{emoji:'👑',name:'Urusan kerajaan Wakanda'},
+    {emoji:'🧪',name:'Pengembangan teknologi Vibranium'},{emoji:'🛡️',name:'Latihan strategi pertempuran'}]},
+  { emoji:'🌟', name:'Rutinitas Captain America', color:'#1d4ed8', desc:'Seorang prajurit sejati', tasks:[
+    {emoji:'🏃',name:'Lari pagi 10 km'},{emoji:'💪',name:'Latihan kekuatan super soldier'},
+    {emoji:'🛡️',name:'Latihan teknik perisai'},{emoji:'📜',name:'Pelajari sejarah & strategi militer'},
+    {emoji:'🤝',name:'Perkuat hubungan tim Avengers'},{emoji:'🥗',name:'Diet seimbang super soldier'}]},
+  { emoji:'⚡', name:'Rutinitas Flash', color:'#fbbf24', desc:'Superhero tercepat di dunia', tasks:[
+    {emoji:'⚡',name:'Lari super cepat - tes kecepatan'},{emoji:'🧪',name:'Kerja forensik di CCPD'},
+    {emoji:'🍔',name:'Makan besar untuk metabolisme'},{emoji:'🧠',name:'Latihan reaksi cepat & reflex'},
+    {emoji:'🤝',name:'Bantu tim Justice League'},{emoji:'💤',name:'Tidur 4 jam'}]},
+  { emoji:'🎭', name:'Rutinitas Joker', color:'#6d28d9', desc:'Agen kekacauan yang terorganisir', tasks:[
+    {emoji:'😂',name:'Latihan trik & kejutan'},{emoji:'🎪',name:'Perfeksikan aksi panggung'},
+    {emoji:'🃏',name:'Riset strategi kekacauan baru'},{emoji:'🎭',name:'Latihan akting & manipulasi'}]},
+  { emoji:'🔮', name:'Rutinitas Doctor Strange', color:'#7c3aed', desc:'Sorcerer Supreme pelindung dimensi', tasks:[
+    {emoji:'🔮',name:'Meditasi Kamar-Taj 2 jam'},{emoji:'📚',name:'Baca kitab kuno'},
+    {emoji:'✨',name:'Latihan mantra & sihir'},{emoji:'🌀',name:'Buka portal antar dimensi'},
+    {emoji:'🏥',name:'Operasi bedah saraf'},{emoji:'🧘',name:'Kontrol pikiran & fokus total'}]},
+  { emoji:'🌸', name:'Rutinitas Sakura', color:'#ec4899', desc:'Ninja medis paling tangguh', tasks:[
+    {emoji:'💊',name:'Latihan ninjutsu medis'},{emoji:'💪',name:'Latihan kekuatan fisik ekstrem'},
+    {emoji:'🌸',name:'Kontrol chakra presisi tinggi'},{emoji:'📖',name:'Belajar ilmu medis lanjutan'}]},
+  { emoji:'🌊', name:'Rutinitas Moana', color:'#0891b2', desc:'Petualang lautan yang pemberani', tasks:[
+    {emoji:'🌅',name:'Saksikan matahari terbit di pantai'},{emoji:'🚣',name:'Latihan berlayar & navigasi'},
+    {emoji:'🌊',name:'Renang di lautan terbuka'},{emoji:'👥',name:'Pimpin dan dengarkan rakyat'}]},
+  { emoji:'❄️', name:'Rutinitas Elsa', color:'#38bdf8', desc:'Ratu es yang bebas dan kuat', tasks:[
+    {emoji:'❄️',name:'Latihan kontrol kekuatan es'},{emoji:'👑',name:'Urus kerajaan Arendelle'},
+    {emoji:'🤝',name:'Hubungi Anna & keluarga'},{emoji:'🧘',name:'Meditasi kontrol emosi'}]},
+  { emoji:'🏹', name:'Rutinitas Legolas', color:'#84cc16', desc:'Ahli panah tak tertandingi', tasks:[
+    {emoji:'🏹',name:'Latihan memanah 500 anak panah'},{emoji:'👁️',name:'Latihan observasi'},
+    {emoji:'🌿',name:'Meditasi ala Elf'},{emoji:'🤸',name:'Latihan parkour & gesit'}]},
+  { emoji:'🪄', name:'Rutinitas Harry Potter', color:'#fbbf24', desc:'Penyihir muda terpilih', tasks:[
+    {emoji:'🪄',name:'Latihan mantra & sihir baru'},{emoji:'🦉',name:'Periksa surat & tugas Hogwarts'},
+    {emoji:'📚',name:'Belajar Defense Against Dark Arts'},{emoji:'🧙',name:'Latihan Quidditch'},
+    {emoji:'🤝',name:'Waktu bersama Ron & Hermione'}]},
+  { emoji:'💚', name:'Rutinitas Hulk', color:'#16a34a', desc:'Ilmuwan brilian + kekuatan tak terbatas', tasks:[
+    {emoji:'🧪',name:'Riset ilmiah & eksperimen'},{emoji:'🧘',name:'Meditasi kontrol amarah'},
+    {emoji:'📖',name:'Baca jurnal ilmiah'},{emoji:'💪',name:'Latihan fisik terkontrol'}]},
+  { emoji:'🦅', name:'Rutinitas Superman', color:'#1d4ed8', desc:'Manusia baja, hati emas', tasks:[
+    {emoji:'🌅',name:'Isi energi dari matahari pagi'},{emoji:'📰',name:'Kerja jurnalis Daily Planet'},
+    {emoji:'🦅',name:'Patroli terbang kota Metropolis'},{emoji:'💪',name:'Latihan kekuatan super'}]},
+  { emoji:'🧙‍♂️', name:'Rutinitas Gandalf', color:'#6b7280', desc:'Sang Penyihir Abu-Abu yang bijak', tasks:[
+    {emoji:'🔮',name:'Meditasi & kontrol sihir'},{emoji:'📜',name:'Baca naskah kuno'},
+    {emoji:'🚶',name:'Perjalanan pagi & refleksi'},{emoji:'🤝',name:'Bimbing sahabat'}]},
+  { emoji:'🎸', name:'Rutinitas Miguel (Coco)', color:'#dc2626', desc:'Musisi muda yang bersemangat', tasks:[
+    {emoji:'🎸',name:'Latihan gitar 2 jam'},{emoji:'🎵',name:'Nyanyikan lagu favorit'},
+    {emoji:'👨‍👩‍👧‍👦',name:'Waktu bersama keluarga'},{emoji:'🌺',name:'Kunjungi makam leluhur'}]},
+  { emoji:'🐉', name:'Rutinitas Hiccup', color:'#4f46e5', desc:'Sang pahlawan naga yang inovatif', tasks:[
+    {emoji:'🐉',name:'Latihan terbang bersama Toothless'},{emoji:'⚒️',name:'Kerjakan tempa & mekanik'},
+    {emoji:'📖',name:'Catat & riset jenis naga baru'},{emoji:'👑',name:'Urusan kepemimpinan suku'}]},
+  { emoji:'🌺', name:'Rutinitas Mirabel', color:'#10b981', desc:'Kekuatan keluarga yang luar biasa', tasks:[
+    {emoji:'🌸',name:'Sapa semua anggota keluarga'},{emoji:'🤝',name:'Bantu keluarga dengan tugasnya'},
+    {emoji:'📖',name:'Belajar sejarah keluarga'},{emoji:'✨',name:'Percaya pada diri sendiri'}]}
+];
+
+function renderTemplates() {
+  const list = document.getElementById('template-list');
+  if (!list) return;
+  list.innerHTML = TEMPLATES.map((t,i) => `
+    <div class="template-card" onclick="useTemplate(${i})">
+      <div class="template-icon" style="background:${t.color}20;font-size:28px">${t.emoji}</div>
+      <div style="flex:1"><div class="template-name">${t.name}</div><div class="template-tasks">${t.tasks.length} tugas • ${t.desc}</div></div>
+      <div style="color:var(--text3);font-size:20px">›</div>
+    </div>`).join('');
+}
+
+function useTemplate(i) {
+  const t = TEMPLATES[i];
+  const routine = {
+    id: 'r_'+Date.now(), name: t.name, emoji: t.emoji, time: '07:00', days: [0,1,2,3,4,5,6],
+    tasks: t.tasks.map((task,j) => ({...task, id:'t_'+j+'_'+Date.now(), done:false})),
+    createdAt: Date.now(), completedCount: 0
+  };
+  state.routines.push(routine);
+  saveState();
+  closeModal('modal-templates');
+  renderHomeRoutines();
+  showToast(`✅ Template "${t.name}" berhasil ditambahkan!`);
+  gainXP(30);
+  checkAchievements();
+  zunoSay(`Template ${t.emoji} siap! Ayo mulai! 🚀`);
+}
+</script>
+<script>
+const AI_DB = {
+  rutinitas: ['Untuk membuat rutinitas yang efektif, mulailah dengan 3-5 kebiasaan kecil dulu. Jangan langsung buat 20 rutinitas karena bisa kewalahan!', 'Rutinitas pagi yang ideal dimulai dengan minum air, olahraga ringan, dan sarapan bergizi dalam 1 jam pertama bangun tidur.', 'Kunci rutinitas yang bertahan lama adalah memulai dengan sangat mudah - bahkan 5 menit saja sudah cukup untuk membangun kebiasaan.'],
+  motivasi: ['Ingat kenapa kamu memulai ini. Motivasi bisa naik turun, tapi KOMITMEN yang membuatmu tetap jalan! 💪', 'Setiap hari yang kamu bertahan adalah kemenangan. Streak 1 hari lebih baik dari tidak sama sekali!', 'Bandingkan dirimu dengan dirimu kemarin, bukan dengan orang lain.', 'Jatuh itu wajar. Yang penting adalah bangkit dan mulai lagi. Reset bukan kegagalan!'],
+  olahraga: ['Untuk pemula, mulai dengan 20 menit olahraga cardio 3x seminggu. Jangan langsung 1 jam setiap hari!', 'Pemanasan 5 menit sebelum olahraga dan pendinginan 5 menit sesudahnya sangat penting untuk mencegah cedera.', 'Olahraga terbaik adalah yang bisa kamu lakukan secara konsisten, bukan yang paling keras.', 'Rest day sama pentingnya dengan hari latihan. Otot tumbuh saat istirahat!'],
+  tidur: ['Tidur 7-9 jam adalah kebutuhan dasar tubuh. Kurang tidur mengurangi fokus, mood, dan produktivitas secara signifikan.', 'Coba tidur dan bangun di waktu yang SAMA setiap hari, termasuk weekend.', 'Hindari layar elektronik 1 jam sebelum tidur - cahaya biru mengganggu produksi melatonin.', 'Suhu ruangan 18-20°C adalah ideal untuk tidur berkualitas.'],
+  nutrisi: ['Minum 8 gelas air per hari (sekitar 2 liter) adalah standar minimum.', 'Sarapan bergizi membantu menjaga energi dan fokus sepanjang hari.', 'Makan perlahan dan kunyah makanan dengan baik - butuh sekitar 20 menit untuk otak menyadari perut sudah kenyang.'],
+  stres: ['Teknik pernapasan 4-7-8 bisa membantu meredakan stres: hirup 4 detik, tahan 7 detik, hembuskan 8 detik.', 'Olahraga adalah antidepresan alami terbaik. 30 menit jalan kaki bisa meningkatkan mood secara signifikan.', 'Menulis jurnal membantu memproses emosi dan mengurangi stres.'],
+  produktivitas: ['Teknik Pomodoro: kerja fokus 25 menit, istirahat 5 menit, ulangi 4x, lalu istirahat panjang 15-30 menit.', 'Buat to-do list malam sebelumnya, bukan pagi hari.', 'Lakukan tugas terpenting (MIT) pertama di pagi hari saat energi masih segar.', 'Single-tasking jauh lebih efektif daripada multitasking.'],
+  meditasi: ['Meditasi 10 menit sehari sudah cukup untuk merasakan manfaatnya. Konsistensi lebih penting dari durasi.', 'Untuk pemula, coba duduk tenang dan fokus pada napas selama 5-10 menit.', 'Manfaat meditasi rutin: lebih fokus, kurang stres, tidur lebih baik.'],
+  jurnal: ['Tulis jurnal di waktu yang sama setiap hari untuk membangun kebiasaan.', 'Tidak perlu nulis panjang - 3-5 kalimat sudah cukup!', 'Coba format: apa yang terjadi, apa yang disyukuri, apa yang ingin diperbaiki.'],
+  level: ['Kamu bisa naik level dengan mengumpulkan XP. Selesaikan rutinitas (+50 XP), selesaikan tugas (+10 XP), tambah rutinitas baru (+20 XP)!', 'Ada 8 level di HabitFlow: Pemula, Antusias, Konsisten, Disiplin, Profesional, Master, Legenda, dan Grandmaster!'],
+  streak: ['Streak adalah hitungan hari berturut-turut kamu menyelesaikan rutinitas. Jaga streak-mu!', 'Tips menjaga streak: Set pengingat di waktu yang sama setiap hari, dan buat rutinitas yang realistis.'],
+  default: ['Saya adalah HabitBot! Tanya saya tentang: rutinitas, motivasi, olahraga, tidur, nutrisi, meditasi, jurnal, produktivitas, atau fitur HabitFlow! 😊', 'Hmm, saya belum punya jawaban untuk itu. Coba tanya tentang kebiasaan, olahraga, tidur, nutrisi, atau produktivitas!', 'Pertanyaan bagus! Untuk informasi lebih lengkap, cek tab Event dan bergabung dengan komunitas kami!']
+};
+
+function toggleAIChat() {
+  aiChatOpen = !aiChatOpen;
+  const panel = document.getElementById('ai-chat-panel');
+  panel.classList.toggle('open', aiChatOpen);
+  if (aiChatOpen && aiHistory.length === 0) {
+    addAIMessage('bot', 'Halo! Aku HabitBot 🤖 Asisten pribadimu untuk kebiasaan sehat! Tanya aku tentang rutinitas, motivasi, olahraga, tidur, nutrisi, meditasi, atau apapun yang berhubungan dengan gaya hidup sehat! 😊');
+  }
+}
+
+function addAIMessage(type, text) {
+  const msgs = document.getElementById('ai-chat-messages');
+  const div = document.createElement('div');
+  div.className = 'ai-msg ' + type;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  aiHistory.push({type, text});
+}
+
+async function sendAIMessage() {
+  const input = document.getElementById('ai-chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  addAIMessage('user', text);
+  input.value = '';
+  const loadingDiv = document.createElement('div');
+  loadingDiv.className = 'ai-msg bot loading';
+  loadingDiv.textContent = '...';
+  document.getElementById('ai-chat-messages').appendChild(loadingDiv);
+  await new Promise(r => setTimeout(r, 500 + Math.random()*500));
+  loadingDiv.remove();
+  const lower = text.toLowerCase();
+  let response;
+  if (lower.includes('rutin') || lower.includes('kebiasaan') || lower.includes('habit')) response = AI_DB.rutinitas;
+  else if (lower.includes('motivasi') || lower.includes('semangat') || lower.includes('galau') || lower.includes('putus asa')) response = AI_DB.motivasi;
+  else if (lower.includes('olahraga') || lower.includes('gym') || lower.includes('fitness') || lower.includes('lari') || lower.includes('latihan')) response = AI_DB.olahraga;
+  else if (lower.includes('tidur') || lower.includes('sleep') || lower.includes('insomnia')) response = AI_DB.tidur;
+  else if (lower.includes('makan') || lower.includes('nutrisi') || lower.includes('diet') || lower.includes('air') || lower.includes('sarapan')) response = AI_DB.nutrisi;
+  else if (lower.includes('stres') || lower.includes('stress') || lower.includes('cemas') || lower.includes('anxiety')) response = AI_DB.stres;
+  else if (lower.includes('produktif') || lower.includes('fokus') || lower.includes('kerja') || lower.includes('tugas')) response = AI_DB.produktivitas;
+  else if (lower.includes('meditasi') || lower.includes('mindful')) response = AI_DB.meditasi;
+  else if (lower.includes('jurnal') || lower.includes('nulis') || lower.includes('catatan')) response = AI_DB.jurnal;
+  else if (lower.includes('level') || lower.includes('xp') || lower.includes('poin')) response = AI_DB.level;
+  else if (lower.includes('streak') || lower.includes('beruntun')) response = AI_DB.streak;
+  else response = AI_DB.default;
+  addAIMessage('bot', response[Math.floor(Math.random()*response.length)]);
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function triggerCelebration() {
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden';
+  document.body.appendChild(overlay);
+  const items = ['🎊','🎉','⭐','✨','🏆','💫','🌟','🎯','💎'];
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.textContent = items[i % items.length];
+    p.style.cssText = `position:absolute;font-size:${18+Math.random()*16}px;left:${Math.random()*100}%;top:-5%;animation:confettiFall ${1.2+Math.random()*1.8}s linear ${Math.random()*0.5}s forwards`;
+    overlay.appendChild(p);
+  }
+  setTimeout(() => overlay.remove(), 4000);
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const banner = document.getElementById('install-banner');
+  if (banner) banner.classList.add('show');
+});
+document.addEventListener('DOMContentLoaded', () => {
+  const installBtn = document.getElementById('install-btn');
+  if (installBtn) installBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) { showToast('ℹ️ Gunakan menu browser untuk install'); return; }
+    deferredInstallPrompt.prompt();
+    const {outcome} = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') {
+      document.getElementById('install-banner').classList.remove('show');
+      showToast('🎉 HabitFlow berhasil diinstall!');
+    }
+    deferredInstallPrompt = null;
+  });
+});
+window.addEventListener('appinstalled', () => {
+  const banner = document.getElementById('install-banner');
+  if (banner) banner.classList.remove('show');
+  showToast('✅ Selamat datang di HabitFlow!');
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(reg => console.log('✅ SW registered:', reg.scope))
+      .catch(err => console.log('⚠️ SW failed:', err));
+  });
+}
+
+setInterval(() => {
+  saveState();
+  if (document.getElementById('screen-stats') && document.getElementById('screen-stats').classList.contains('active')) renderUsage();
+}, 60000);
+
+function init() {
+  loadState();
+  if (state.settings.dark) document.body.classList.add('dark');
+  if (state.settings.themeColor && state.settings.themeColor !== 'yellow') document.body.classList.add('theme-'+state.settings.themeColor);
+  if (state.settings.font && state.settings.font !== 'poppins') document.body.classList.add('font-'+state.settings.font);
+  if (state.settings.bg && state.settings.bg !== 'default') document.body.classList.add('bg-'+state.settings.bg);
+
+  updateGreeting();
+  renderHomeRoutines();
+  updateLevelUI();
+  renderZuno();
+  initDraggable();
+  checkAchievements();
+  updateStreak();
+  saveState();
+
+  if (state.settings.lang === 'en') {
+    const idCheck = document.getElementById('lang-id-check');
+    const enCheck = document.getElementById('lang-en-check');
+    const idRow = document.getElementById('lang-id-row');
+    const enRow = document.getElementById('lang-en-row');
+    const descEl = document.getElementById('lang-setting-desc');
+    if (idCheck) idCheck.style.opacity = '0';
+    if (enCheck) enCheck.style.opacity = '1';
+    if (idRow) idRow.style.background = 'var(--bg2)';
+    if (enRow) enRow.style.background = 'var(--accent)';
+    if (descEl) descEl.textContent = 'English';
+  }
+
+  if (state.settings.notif && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+    scheduleNightReminder();
+  }
+
+  setTimeout(() => {
+    const char = CHARACTERS.find(c => c.id === state.settings.character) || CHARACTERS[0];
+    const h = new Date().getHours();
+    const greeting = h < 12 ? (state.settings.lang==='en'?'Good morning! ☀️':'Selamat pagi! ☀️') : h < 17 ? (state.settings.lang==='en'?'Good afternoon! 💪':'Semangat siang! 💪') : (state.settings.lang==='en'?'Good evening! 🌙':'Sore yang produktif! 🌇');
+    zunoSay(greeting);
+  }, 2500);
+
+  setTimeout(() => {
+    const splash = document.getElementById('splash');
+    if (splash) { splash.classList.add('out'); setTimeout(() => splash.remove(), 500); }
+  }, 2000);
+}
+
+setInterval(updateGreeting, 60000);
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
